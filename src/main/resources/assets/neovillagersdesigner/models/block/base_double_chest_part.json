@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "hidden": "neovillagersdesigner:block/transparent"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 1],
+      "to": [15, 10, 15],
+      "faces": {
+        "north": { "texture": "#hidden" },
+        "east": { "texture": "#hidden" },
+        "south": { "texture": "#hidden" },
+        "west": { "texture": "#hidden" },
+        "up": { "texture": "#hidden" },
+        "down": { "texture": "#hidden" }
+      }
+    },
+    {
+      "from": [0, 9, 1],
+      "to": [15, 14, 15],
+      "faces": {
+        "north": { "texture": "#hidden" },
+        "east": { "texture": "#hidden" },
+        "south": { "texture": "#hidden" },
+        "west": { "texture": "#hidden" },
+        "up": { "texture": "#hidden" },
+        "down": { "texture": "#hidden" }
+      }
+    }
+  ]
+}

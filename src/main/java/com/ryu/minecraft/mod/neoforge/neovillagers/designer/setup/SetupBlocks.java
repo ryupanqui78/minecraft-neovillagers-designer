@@ -41,21 +41,16 @@ public class SetupBlocks {
             .registerSimpleBlockItem(SetupBlocks.DESIGNER);
     
     // Register Single blocks
-    public static final DeferredBlock<Block> DECOR_BOX_CROSS_BLOCK = SetupBlocks.BLOCKS.registerBlock(
-            SetupBlocks.DECORATION_BOX_CROSS_BLOCK_NAME, Block::new,
-            BlockBehaviour.Properties.of().strength(0.8f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<Block> DECOR_BOX_FIX_BLOCK = SetupBlocks.BLOCKS.registerBlock(
-            SetupBlocks.DECORATION_BOX_FIX_BLOCK_NAME, Block::new,
-            BlockBehaviour.Properties.of().strength(0.8f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<Block> DECOR_BOX_BLOCK = SetupBlocks.BLOCKS.registerBlock(
-            SetupBlocks.DECORATION_BOX_BLOCK_NAME, Block::new,
-            BlockBehaviour.Properties.of().strength(0.8f).requiresCorrectToolForDrops());
-    public static final DeferredBlock<DecorCauldronBlock> DECOR_CAULDRON_BLOCK = SetupBlocks.BLOCKS.registerBlock(
-            DecorCauldronBlock.BLOCK_NAME, DecorCauldronBlock::new,
-            BlockBehaviour.Properties.of().strength(2F).requiresCorrectToolForDrops());
-    public static final DeferredBlock<DecorWaterCauldronBlock> DECOR_WATER_CAULDRON_BLOCK = SetupBlocks.BLOCKS
-            .registerBlock(DecorWaterCauldronBlock.BLOCK_NAME, DecorWaterCauldronBlock::new,
-                    BlockBehaviour.Properties.of().strength(2F).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> DECOR_BOX_CROSS_BLOCK = SetupBlocks
+            .registerSingleBlock(SetupBlocks.DECORATION_BOX_CROSS_BLOCK_NAME, Block::new, 0.8f);
+    public static final DeferredBlock<Block> DECOR_BOX_FIX_BLOCK = SetupBlocks
+            .registerSingleBlock(SetupBlocks.DECORATION_BOX_FIX_BLOCK_NAME, Block::new, 0.8f);
+    public static final DeferredBlock<Block> DECOR_BOX_BLOCK = SetupBlocks
+            .registerSingleBlock(SetupBlocks.DECORATION_BOX_BLOCK_NAME, Block::new, 0.8f);
+    public static final DeferredBlock<DecorCauldronBlock> DECOR_CAULDRON_BLOCK = SetupBlocks
+            .registerSingleBlock(DecorCauldronBlock.BLOCK_NAME, DecorCauldronBlock::new, 2.0f);
+    public static final DeferredBlock<DecorWaterCauldronBlock> DECOR_WATER_CAULDRON_BLOCK = SetupBlocks
+            .registerSingleBlock(DecorWaterCauldronBlock.BLOCK_NAME, DecorWaterCauldronBlock::new, 2.0f);
     
     public static final List<DeferredBlock<DecorBarrelBlock>> LIST_DECOR_BARREL_BLOCKS = SetupBlocks
             .registerDecorBarrelBlocks();
@@ -66,24 +61,12 @@ public class SetupBlocks {
     public static final List<DeferredBlock<DecorDoubleChestBlock>> LIST_DECOR_DOUBLE_CHEST_BLOCKS;
     public static final List<DeferredBlock<DecorDoubleChestPartBlock>> LIST_DECOR_DOUBLE_CHEST_PART_BLOCKS;
     
-    // Register Single block Items
-    public static final DeferredItem<BlockItem> DECOR_BOX_CROSS_BLOCK_ITEM = SetupBlocks.ITEMS
-            .registerSimpleBlockItem(SetupBlocks.DECOR_BOX_CROSS_BLOCK);
-    public static final DeferredItem<BlockItem> DECOR_BOX_FIX_BLOCK_ITEM = SetupBlocks.ITEMS
-            .registerSimpleBlockItem(SetupBlocks.DECOR_BOX_FIX_BLOCK);
-    public static final DeferredItem<BlockItem> DECOR_BOX_BLOCK_ITEM = SetupBlocks.ITEMS
-            .registerSimpleBlockItem(SetupBlocks.DECOR_BOX_BLOCK);
-    public static final DeferredItem<BlockItem> DECOR_CAULDRON_BLOCK_ITEM = SetupBlocks.ITEMS
-            .registerSimpleBlockItem(SetupBlocks.DECOR_CAULDRON_BLOCK);
-    public static final DeferredItem<BlockItem> DECOR_WATER_CAULDRON_BLOCK_ITEM = SetupBlocks.ITEMS
-            .registerSimpleBlockItem(SetupBlocks.DECOR_WATER_CAULDRON_BLOCK);
-    
     static {
         // Register part blocks first so they can be referenced by the main blocks via a supplier.
         LIST_DECOR_DOUBLE_CHEST_PART_BLOCKS = SetupBlocks.WOOD_TYPES.stream()
                 .map(woodType -> SetupBlocks.BLOCKS.<DecorDoubleChestPartBlock> registerBlock(
                         "decoration_double_chest_part_" + woodType, DecorDoubleChestPartBlock::new,
-                        BlockBehaviour.Properties.of().strength(1.5f).requiresCorrectToolForDrops().noLootTable()))
+                        BlockBehaviour.Properties.of().strength(1.5f).noLootTable()))
                 .toList();
         LIST_DECOR_DOUBLE_CHEST_BLOCKS = SetupBlocks.registerDecorDoubleChestBlocks();
         SetupBlocks.BLOCKS.addAlias(
@@ -121,7 +104,7 @@ public class SetupBlocks {
                     .get(i);
             final DeferredBlock<DecorDoubleChestBlock> block = SetupBlocks.BLOCKS.registerBlock(
                     "decoration_double_chest_" + woodType, props -> new DecorDoubleChestBlock(partRef::get, props),
-                    BlockBehaviour.Properties.of().strength(1.5f).requiresCorrectToolForDrops());
+                    BlockBehaviour.Properties.of().strength(1.5f));
             SetupBlocks.ITEMS.registerSimpleBlockItem(block);
             return block;
         }).toList();
@@ -129,7 +112,7 @@ public class SetupBlocks {
     
     private static <B extends Block> DeferredBlock<B> registerSingleBlock(String pName, Function<BlockBehaviour.Properties, ? extends B> func, float pStrength) {
         final DeferredBlock<B> block = SetupBlocks.BLOCKS.registerBlock(pName, func,
-                BlockBehaviour.Properties.of().strength(pStrength).requiresCorrectToolForDrops());
+                BlockBehaviour.Properties.of().strength(pStrength));
         SetupBlocks.ITEMS.registerSimpleBlockItem(block);
         return block;
     }

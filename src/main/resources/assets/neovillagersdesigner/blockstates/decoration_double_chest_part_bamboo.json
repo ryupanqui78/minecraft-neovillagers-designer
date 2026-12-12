@@ -1,8 +1,8 @@
 {
   "variants": {
-    "facing=north": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo" },
-    "facing=east": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo" },
-    "facing=south": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo" },
+    "facing=north": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo", "y": 90 },
+    "facing=east": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo", "y": 180 },
+    "facing=south": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo", "y": 270 },
     "facing=west": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_bamboo" }
   }
 }

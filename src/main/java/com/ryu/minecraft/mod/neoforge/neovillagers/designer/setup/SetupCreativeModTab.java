@@ -19,13 +19,12 @@ public class SetupCreativeModTab {
             .register(SetupCreativeModTab.TAB_NAME_DECORATION,
                     () -> CreativeModeTab.builder()
                             .title(Component.translatable("itemGroup.neovillagersdesigner.decoration"))
-                            .icon(() -> SetupBlocks.DECOR_BOX_CROSS_BLOCK_ITEM.get().getDefaultInstance())
-                            .displayItems((parameters, output) -> {
-                                output.accept(SetupBlocks.DECOR_BOX_CROSS_BLOCK_ITEM.get());
-                                output.accept(SetupBlocks.DECOR_BOX_FIX_BLOCK_ITEM.get());
-                                output.accept(SetupBlocks.DECOR_BOX_BLOCK_ITEM.get());
-                                output.accept(SetupBlocks.DECOR_CAULDRON_BLOCK_ITEM.get());
-                                output.accept(SetupBlocks.DECOR_WATER_CAULDRON_BLOCK_ITEM.get());
+                            .icon(SetupBlocks.DECOR_BOX_CROSS_BLOCK::toStack).displayItems((parameters, output) -> {
+                                output.accept(SetupBlocks.DECOR_BOX_CROSS_BLOCK.get());
+                                output.accept(SetupBlocks.DECOR_BOX_FIX_BLOCK.get());
+                                output.accept(SetupBlocks.DECOR_BOX_BLOCK.get());
+                                output.accept(SetupBlocks.DECOR_CAULDRON_BLOCK.get());
+                                output.accept(SetupBlocks.DECOR_WATER_CAULDRON_BLOCK.get());
                                 SetupBlocks.LIST_DECOR_BARREL_BLOCKS.forEach(output::accept);
                                 SetupBlocks.LIST_DECOR_CHEST_BLOCKS.forEach(output::accept);
                                 SetupBlocks.LIST_DECOR_COMPOSTER_BLOCKS.forEach(output::accept);

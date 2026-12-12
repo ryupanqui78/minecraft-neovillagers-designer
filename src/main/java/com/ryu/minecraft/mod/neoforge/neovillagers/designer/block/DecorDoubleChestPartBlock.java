@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Invisible "part" block occupying the left (second) slot of a DecorDoubleChestBlock. It has no model and no drops. When a player breaks it, it delegates
+ * Hidden "part" block occupying the second slot of a DecorDoubleChestBlock. It has no visible texture or drops. When a player breaks it, it delegates
  * destruction to the main chest block so the item is dropped correctly.
  *
  * FACING stores the direction from THIS part block back to the MAIN block.
@@ -79,7 +79,7 @@ public class DecorDoubleChestPartBlock extends Block {
     
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+        return RenderShape.MODEL;
     }
     
     // ----- Survival / automatic removal -----
