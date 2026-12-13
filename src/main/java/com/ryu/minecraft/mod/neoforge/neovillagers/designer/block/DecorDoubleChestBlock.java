@@ -7,10 +7,10 @@ import com.ryu.minecraft.mod.neoforge.neovillagers.designer.helpers.DecoratorHel
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -109,15 +109,13 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
     }
     
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        // Remove the part block silently so it doesn't drop anything.
-        final Direction neighborDir = DecorDoubleChestBlock.getNeighborDirection(state);
-        final BlockPos partPos = pos.relative(neighborDir);
-        final BlockState partState = level.getBlockState(partPos);
-        if (partState.getBlock() instanceof DecorDoubleChestPartBlock) {
-            level.setBlock(partPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        // Without its part block the chest cannot stay: returning air breaks it and drops the item.
+        if ((direction == DecorDoubleChestBlock.getNeighborDirection(state))
+                && !(neighborState.getBlock() instanceof DecorDoubleChestPartBlock)) {
+            return Blocks.AIR.defaultBlockState();
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
     
 }

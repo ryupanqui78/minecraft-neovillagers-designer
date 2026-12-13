@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -66,7 +67,8 @@ public class SetupBlocks {
         LIST_DECOR_DOUBLE_CHEST_PART_BLOCKS = SetupBlocks.WOOD_TYPES.stream()
                 .map(woodType -> SetupBlocks.BLOCKS.<DecorDoubleChestPartBlock> registerBlock(
                         "decoration_double_chest_part_" + woodType, DecorDoubleChestPartBlock::new,
-                        BlockBehaviour.Properties.of().strength(1.5f).noLootTable()))
+                        BlockBehaviour.Properties.of().strength(1.5f).noLootTable()
+                        .pushReaction(PushReaction.BLOCK)))
                 .toList();
         LIST_DECOR_DOUBLE_CHEST_BLOCKS = SetupBlocks.registerDecorDoubleChestBlocks();
         SetupBlocks.BLOCKS.addAlias(
@@ -76,6 +78,15 @@ public class SetupBlocks {
                 ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_chest"),
                 ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_chest_oak"));
         SetupBlocks.BLOCKS.addAlias(
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_composter"),
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_composter_oak"));
+        SetupBlocks.ITEMS.addAlias(
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_barrel"),
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_barrel_oak"));
+        SetupBlocks.ITEMS.addAlias(
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_chest"),
+                ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_chest_oak"));
+        SetupBlocks.ITEMS.addAlias(
                 ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_composter"),
                 ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_composter_oak"));
     }
@@ -104,7 +115,7 @@ public class SetupBlocks {
                     .get(i);
             final DeferredBlock<DecorDoubleChestBlock> block = SetupBlocks.BLOCKS.registerBlock(
                     "decoration_double_chest_" + woodType, props -> new DecorDoubleChestBlock(partRef::get, props),
-                    BlockBehaviour.Properties.of().strength(1.5f));
+                    BlockBehaviour.Properties.of().strength(1.5f).pushReaction(PushReaction.BLOCK));
             SetupBlocks.ITEMS.registerSimpleBlockItem(block);
             return block;
         }).toList();

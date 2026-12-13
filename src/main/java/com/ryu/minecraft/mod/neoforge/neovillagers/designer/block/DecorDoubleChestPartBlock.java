@@ -114,7 +114,6 @@ public class DecorDoubleChestPartBlock extends Block {
         final BlockPos mainPos = pos.relative(state.getValue(DecorDoubleChestPartBlock.FACING));
         final BlockState mainState = level.getBlockState(mainPos);
         if (mainState.getBlock() instanceof DecorDoubleChestBlock) {
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
             mainState.getBlock().playerWillDestroy(level, mainPos, mainState, player);
             level.destroyBlock(mainPos, !player.isCreative(), player);
         }
