@@ -14,6 +14,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -104,8 +105,31 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
         final Direction neighborDir = DecorDoubleChestBlock.getNeighborDirection(state);
         final BlockPos partPos = pos.relative(neighborDir);
         // Place the part block; FACING on the part points BACK to the main block.
-        level.setBlock(partPos, this.partBlock.get().defaultBlockState().setValue(DecorDoubleChestPartBlock.FACING,
-                neighborDir.getOpposite()), Block.UPDATE_ALL);
+        final BlockState part = this.partBlock.get().defaultBlockState().setValue(DecorDoubleChestPartBlock.FACING,
+                neighborDir.getOpposite());
+        if (!oldState.is(this)) {
+            level.setBlock(partPos, part, Block.UPDATE_ALL);
+            return;
+        }
+        
+        // The chest was turned in place, so its part has to move with it.
+        final Direction oldNeighborDir = DecorDoubleChestBlock.getNeighborDirection(oldState);
+        if (oldNeighborDir == neighborDir) {
+            return;
+        }
+        final BlockState target = level.getBlockState(partPos);
+        if ((target != part) && !target.canBeReplaced()) {
+            // No room for the part on that side: undo the turn.
+            level.setBlock(pos, oldState, Block.UPDATE_ALL);
+            return;
+        }
+        level.setBlock(partPos, part, Block.UPDATE_ALL);
+        final BlockPos oldPartPos = pos.relative(oldNeighborDir);
+        final BlockState oldPart = level.getBlockState(oldPartPos);
+        if ((oldPart.getBlock() instanceof DecorDoubleChestPartBlock)
+                && (oldPart.getValue(DecorDoubleChestPartBlock.FACING) == oldNeighborDir.getOpposite())) {
+            level.setBlock(oldPartPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
     
     @Override
@@ -116,6 +140,14 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+    
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        // The part is always clockwise of FACING, so derive FACING from where the part lands. This keeps the chest
+        // in one piece, at the cost of its front facing the opposite way.
+        final Direction partDir = mirror.mirror(DecorDoubleChestBlock.getNeighborDirection(state));
+        return state.setValue(DecorChestBlock.FACING, partDir.getCounterClockWise());
     }
     
 }

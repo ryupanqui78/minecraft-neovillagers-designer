@@ -6,6 +6,7 @@ import com.ryu.minecraft.mod.neoforge.neovillagers.designer.helpers.DecoratorHel
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -14,14 +15,18 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /**
  * Hidden "part" block occupying the second slot of a DecorDoubleChestBlock. It has no visible texture or drops. When a player breaks it, it delegates
@@ -107,17 +112,43 @@ public class DecorDoubleChestPartBlock extends Block {
         return this.getShape(state);
     }
     
+    // ----- Turning -----
+    
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        // The part cannot be turned on its own: undo a change that makes it point away from its main block.
+        if (oldState.is(this) && !this.pointsAtMain(state, level, pos) && this.pointsAtMain(oldState, level, pos)) {
+            level.setBlock(pos, oldState, Block.UPDATE_ALL);
+        }
+    }
+    
+    private boolean pointsAtMain(BlockState state, Level level, BlockPos pos) {
+        final Direction toMain = state.getValue(DecorDoubleChestPartBlock.FACING);
+        final BlockState mainState = level.getBlockState(pos.relative(toMain));
+        return (mainState.getBlock() instanceof DecorDoubleChestBlock)
+                && (DecorDoubleChestBlock.getNeighborDirection(mainState) == toMain.getOpposite());
+    }
+    
     // ----- Break delegation -----
     
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
         final BlockPos mainPos = pos.relative(state.getValue(DecorDoubleChestPartBlock.FACING));
         final BlockState mainState = level.getBlockState(mainPos);
-        if (mainState.getBlock() instanceof DecorDoubleChestBlock) {
-            mainState.getBlock().playerWillDestroy(level, mainPos, mainState, player);
+        if ((player instanceof final ServerPlayer serverPlayer)
+                && (mainState.getBlock() instanceof DecorDoubleChestBlock)) {
+            // The game only checked the part's position, so ask again for the main block (spawn protection, claims).
+            if (!level.mayInteract(serverPlayer, mainPos) || CommonHooks
+                    .fireBlockBreak(level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, mainPos, mainState)
+                    .isCanceled()) {
+                return false;
+            }
+            // Breaking the main block drops the item; this part then removes itself.
             level.destroyBlock(mainPos, !player.isCreative(), player);
+            return true;
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
     
     // ----- No drops -----
@@ -129,6 +160,16 @@ public class DecorDoubleChestPartBlock extends Block {
             }
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+    
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(DecorDoubleChestPartBlock.FACING, rotation.rotate(state.getValue(DecorDoubleChestPartBlock.FACING)));
+    }
+    
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DecorDoubleChestPartBlock.FACING, mirror.mirror(state.getValue(DecorDoubleChestPartBlock.FACING)));
     }
     
 }

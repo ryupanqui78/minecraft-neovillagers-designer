@@ -9,7 +9,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -68,6 +70,16 @@ public class DecorBarrelBlock extends Block {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(DecorBarrelBlock.FACING,
                 context.getNearestLookingDirection().getOpposite());
+    }
+    
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(DecorBarrelBlock.FACING, rotation.rotate(state.getValue(DecorBarrelBlock.FACING)));
+    }
+    
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DecorBarrelBlock.FACING, mirror.mirror(state.getValue(DecorBarrelBlock.FACING)));
     }
     
 }
