@@ -1,10 +1,10 @@
 package com.ryu.minecraft.mod.neoforge.neovillagers.designer.villagers.trades;
 
 import java.util.Map;
+import java.util.Objects;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerDataHolder;
@@ -19,16 +19,15 @@ import net.minecraft.world.item.trading.MerchantOffer;
 public class ItemForEmeraldVillagerType implements VillagerTrades.ItemListing {
     
     private final Map<VillagerType, Item> trades;
+    private final Item fallback;
     private final int cost;
     private final int count;
     private final int maxUses;
     private final int villagerXp;
     
     public ItemForEmeraldVillagerType(int emeraldCost, int count, int pMaxUses, int pVillagerXp, Map<VillagerType, Item> pTrades) {
-        BuiltInRegistries.VILLAGER_TYPE.stream().filter(key -> !pTrades.containsKey(key)).findAny().ifPresent(ex -> {
-            throw new IllegalStateException(
-                    "Missing trade for villager type: " + BuiltInRegistries.VILLAGER_TYPE.getKey(ex));
-        });
+        // Villager types added by other mods have no entry, so they get the plains item.
+        this.fallback = Objects.requireNonNull(pTrades.get(VillagerType.PLAINS), "Missing plains trade");
         this.trades = pTrades;
         this.count = count;
         this.cost = emeraldCost;
@@ -40,7 +39,7 @@ public class ItemForEmeraldVillagerType implements VillagerTrades.ItemListing {
     @Override
     public MerchantOffer getOffer(Entity pTrader, RandomSource pRandom) {
         if (pTrader instanceof final VillagerDataHolder villagerdataholder) {
-            final ItemStack itemstack = new ItemStack(this.trades.get(villagerdataholder.getVillagerData().getType()),
+            final ItemStack itemstack = new ItemStack(this.trades.getOrDefault(villagerdataholder.getVillagerData().getType(), this.fallback),
                     this.count);
             return new MerchantOffer(new ItemCost(Items.EMERALD, this.cost), itemstack, this.maxUses, this.villagerXp,
                     0.05F);

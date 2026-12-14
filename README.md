@@ -8,8 +8,6 @@ Designer table
 ## Feature
 The Designer table is used to craft items of decoration provided by this mod (Barrel, Chest, Box, Composter, Cauldron). It also serves as a Designer's job site block.
 
-All of its recipes require just one ingredient to produce the block (in different quantities). It allows skipping steps and it is more efficient to craft the blocks. For example a log can directly turned into a Decoration Box; crafting normally this product requires multiple steps and spend more resources.The Designer table is used to craft items of decoration provided by this mod (Barrel, Chest, Box, Composter, Cauldron). It also serves as a Designer's job site block.
-
 All of its recipes require just one ingredient to produce the block (in different quantities). It allows skipping steps and it is more efficient to craft the blocks. For example a log can directly turned into a Decoration Box; crafting normally this product requires multiple steps and spend more resources.
 
 ## Crafting
@@ -25,83 +23,88 @@ Requires two blocks of stone (any type), one flower (any type), three wooden pla
   </tr>
   <tr>
     <td rowspan=3>1</td>
-    <td>Decoration Barrel</td><td>3</td>
     <td>Emerald</td><td>2</td>
-    <td>8</td><td>4</td>
-  </tr>
-  <tr>
-    <td>Decoration Composter</td><td>3</td>
-    <td>Emerald</td><td>2</td>
+    <td>Biome dependent<br>Decoration Chest</td><td>3</td>
     <td>8</td><td>4</td>
   </tr>
   <tr>
     <td>Emerald</td><td>1</td>
-    <td>Biome dependent common <br>Planks</td><td>6</td>
+    <td>Flower Pot</td><td>3</td>
+    <td>6</td><td>4</td>
+  </tr>
+  <tr>
+    <td>Biome dependent<br>Planks</td><td>6</td>
+    <td>Emerald</td><td>1</td>
     <td>8</td><td>4</td>
   </tr>
   <tr>
     <td rowspan=3>2</td>
-    <td>Item Frame</td><td>1</td>
     <td>Emerald</td><td>5</td>
+    <td>Item Frame</td><td>1</td>
     <td>12</td><td>6</td>
   </tr>
   <tr>
-    <td>Flower Pot</td><td>3</td>
-    <td>Emerald</td><td>1</td>
-    <td>6</td><td>4</td>
+    <td>Emerald</td><td>2</td>
+    <td>Biome dependent<br>Decoration Composter</td><td>3</td>
+    <td>8</td><td>4</td>
   </tr>
   <tr>
-    <td>Bookshelf</td><td>1</td>
     <td>Emerald</td><td>8</td>
+    <td>Bookshelf</td><td>1</td>
     <td>12</td><td>2</td>
   </tr>
   <tr>
     <td rowspan=3>3</td>
-    <td>Decoration Cauldron</td><td>1</td>
-    <td>Emerald</td><td>1</td>
-    <td>6</td><td>4</td>
-  </tr>
-  <tr>
-    <td>Decoration Chest</td><td>2</td>
-    <td>Emerald</td><td>1</td>
-    <td>6</td><td>4</td>
-  </tr>
-  <tr>
-    <td>Any color blank Banner</td><td>1</td>
     <td>Emerald</td><td>2</td>
-    <td>6</td><td>6</td>
+    <td>Biome dependent<br>Decoration Barrel</td><td>3</td>
+    <td>8</td><td>4</td>
+  </tr>
+  <tr>
+    <td>Emerald</td><td>2</td>
+    <td>Any color blank Banner</td><td>1</td>
+    <td>6</td><td>4</td>
+  </tr>
+  <tr>
+    <td>Emerald</td><td>1</td>
+    <td>Chain</td><td>1</td>
+    <td>8</td><td>4</td>
   </tr>
   <tr>
     <td rowspan=3>4</td>
-    <td>Decoration Box</td><td>3</td>
-    <td>Emerald</td><td>2</td>
+    <td>Emerald</td><td>3</td>
+    <td>Decoration Box</td><td>2</td>
     <td>8</td><td>6</td>
   </tr>
   <tr>
-    <td>Decoration Transport Box</td><td>3</td>
-    <td>Emerald</td><td>2</td>
+    <td>Emerald</td><td>3</td>
+    <td>Decoration Transport Box</td><td>2</td>
     <td>8</td><td>6</td>
   </tr>
   <tr>
-    <td>Decoration Rustic Box</td><td>3</td>
-    <td>Emerald</td><td>2</td>
+    <td>Emerald</td><td>3</td>
+    <td>Decoration Rustic Box</td><td>2</td>
     <td>8</td><td>6</td>
   </tr>
   <tr>
-    <td rowspan=2>5</td>
-    <td>Painting</td><td>3</td>
-    <td>Emerald</td><td>2</td>
+    <td rowspan=3>5</td>
+    <td>Emerald</td><td>1</td>
+    <td>Decoration Cauldron</td><td>1</td>
     <td>6</td><td>4</td>
   </tr>
   <tr>
-    <td>Armor Stand</td><td>2</td>
+    <td>Emerald</td><td>2</td>
+    <td>Painting</td><td>3</td>
+    <td>6</td><td>4</td>
+  </tr>
+  <tr>
     <td>Emerald</td><td>1</td>
+    <td>Armor Stand</td><td>2</td>
     <td>6</td><td>4</td>
   </tr>
 </table>
 
 > [!NOTE]
-> Based in the type of villagers the tree used will be: Plains -> Cherry, Taiga -> Spruce, Snow -> Spruce, Desert -> Dead brush, Jungle -> Jungle), Savanna -> Acacia, Swamp -> Mangrove.
+> The biome dependent items follow the villager type: Plains -> Oak, Taiga -> Spruce, Snow -> Spruce, Desert -> Oak (Dead Bush instead of planks), Jungle -> Jungle, Savanna -> Acacia, Swamp -> Mangrove. Villager types added by other mods use the Plains items.
 
 ## Other blocks added for decoration
 These blocks can be crafted directly using the Designer table.

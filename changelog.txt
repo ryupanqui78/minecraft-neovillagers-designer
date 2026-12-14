@@ -6,7 +6,8 @@
  - Fixing Double-chest breaking.
  - Adding advancement for designer blocks.
  - Fixing double-chest behavior and lighting, mining tools, item upgrade and composter recipe.
- - Addeding rotation and mirroring to the barrel, chest, designer table and both halves of the double chest
+ - Addeding rotation and mirroring to the barrel, chest, designer table and both halves of the double chest.
+ - Fixing documentation and trade issues.
 1.1.15-1.21.1:
  - Updating to Minecraft 1.21.1.
 1.0.14-1.20.6:
