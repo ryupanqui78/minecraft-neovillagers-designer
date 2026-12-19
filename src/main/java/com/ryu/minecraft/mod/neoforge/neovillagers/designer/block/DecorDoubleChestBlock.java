@@ -56,7 +56,10 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
         final Direction neighbor = DecorDoubleChestBlock.getNeighborDirection(state);
         final BlockPos neighborPos = pos.relative(neighbor);
         final BlockState neighborState = level.getBlockState(neighborPos);
-        return neighborState.isAir() || neighborState.canBeReplaced();
+        // Once placed, the neighbor holds this chest's own part, which also counts.
+        final boolean isOwnPart = (neighborState.getBlock() instanceof DecorDoubleChestPartBlock)
+                && (neighborState.getValue(DecorDoubleChestPartBlock.FACING) == neighbor.getOpposite());
+        return isOwnPart || neighborState.canBeReplaced();
     }
     
     @Override

@@ -195,6 +195,10 @@ public class DesignerMenu extends AbstractContainerMenu {
         }
         
         slot.onTake(pPlayer, itemstack1);
+        // Taking the result already consumed the input: drop whatever did not fit in the inventory.
+        if (pIndex == 1) {
+            pPlayer.drop(itemstack1, false);
+        }
         this.broadcastChanges();
         
         return itemstack;
