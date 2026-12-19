@@ -15,7 +15,9 @@ import com.ryu.minecraft.mod.neoforge.neovillagers.designer.block.DesignerBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -35,7 +37,8 @@ public class SetupBlocks {
     
     // Block
     public static final DeferredBlock<Block> DESIGNER = SetupBlocks.BLOCKS.registerBlock(DesignerBlock.BLOCK_NAME,
-            DesignerBlock::new, BlockBehaviour.Properties.of().strength(2.5f).requiresCorrectToolForDrops());
+            DesignerBlock::new,
+            SetupBlocks.woodProperties("oak", 2.5f).requiresCorrectToolForDrops());
     
     // Item
     public static final DeferredItem<BlockItem> DESIGNER_ITEM = SetupBlocks.ITEMS
@@ -43,11 +46,11 @@ public class SetupBlocks {
     
     // Register Single blocks
     public static final DeferredBlock<Block> DECOR_BOX_CROSS_BLOCK = SetupBlocks
-            .registerSingleBlock(SetupBlocks.DECORATION_BOX_CROSS_BLOCK_NAME, Block::new, 0.8f);
+            .registerWoodenBlock(SetupBlocks.DECORATION_BOX_CROSS_BLOCK_NAME, Block::new, 0.8f, "oak");
     public static final DeferredBlock<Block> DECOR_BOX_FIX_BLOCK = SetupBlocks
-            .registerSingleBlock(SetupBlocks.DECORATION_BOX_FIX_BLOCK_NAME, Block::new, 0.8f);
+            .registerWoodenBlock(SetupBlocks.DECORATION_BOX_FIX_BLOCK_NAME, Block::new, 0.8f, "oak");
     public static final DeferredBlock<Block> DECOR_BOX_BLOCK = SetupBlocks
-            .registerSingleBlock(SetupBlocks.DECORATION_BOX_BLOCK_NAME, Block::new, 0.8f);
+            .registerWoodenBlock(SetupBlocks.DECORATION_BOX_BLOCK_NAME, Block::new, 0.8f, "oak");
     public static final DeferredBlock<DecorCauldronBlock> DECOR_CAULDRON_BLOCK = SetupBlocks
             .registerSingleBlock(DecorCauldronBlock.BLOCK_NAME, DecorCauldronBlock::new, 2.0f);
     public static final DeferredBlock<DecorWaterCauldronBlock> DECOR_WATER_CAULDRON_BLOCK = SetupBlocks
@@ -67,7 +70,7 @@ public class SetupBlocks {
         LIST_DECOR_DOUBLE_CHEST_PART_BLOCKS = SetupBlocks.WOOD_TYPES.stream()
                 .map(woodType -> SetupBlocks.BLOCKS.<DecorDoubleChestPartBlock> registerBlock(
                         "decoration_double_chest_part_" + woodType, DecorDoubleChestPartBlock::new,
-                        BlockBehaviour.Properties.of().strength(1.5f).noLootTable()
+                        SetupBlocks.woodProperties(woodType, 1.5f).noLootTable()
                         .pushReaction(PushReaction.BLOCK)))
                 .toList();
         LIST_DECOR_DOUBLE_CHEST_BLOCKS = SetupBlocks.registerDecorDoubleChestBlocks();
@@ -93,18 +96,21 @@ public class SetupBlocks {
     
     private static List<DeferredBlock<DecorBarrelBlock>> registerDecorBarrelBlocks() {
         return SetupBlocks.WOOD_TYPES.stream().map(woodType -> SetupBlocks
-                .registerSingleBlock("decoration_barrel_" + woodType, DecorBarrelBlock::new, 1.5f)).toList();
+                .registerWoodenBlock("decoration_barrel_" + woodType, DecorBarrelBlock::new, 1.5f, woodType))
+                .toList();
     }
     
     private static List<DeferredBlock<DecorChestBlock>> registerDecorChestBlocks() {
         return SetupBlocks.WOOD_TYPES.stream().map(
-                woodType -> SetupBlocks.registerSingleBlock("decoration_chest_" + woodType, DecorChestBlock::new, 1.2f))
+                woodType -> SetupBlocks.registerWoodenBlock("decoration_chest_" + woodType, DecorChestBlock::new, 1.2f,
+                        woodType))
                 .toList();
     }
     
     private static List<DeferredBlock<Block>> registerDecorCompostertBlocks() {
         return SetupBlocks.WOOD_TYPES.stream()
-                .map(woodType -> SetupBlocks.registerSingleBlock("decoration_composter_" + woodType, Block::new, 1.0f))
+                .map(woodType -> SetupBlocks.registerWoodenBlock("decoration_composter_" + woodType, Block::new, 1.0f,
+                        woodType))
                 .toList();
     }
     
@@ -115,17 +121,55 @@ public class SetupBlocks {
                     .get(i);
             final DeferredBlock<DecorDoubleChestBlock> block = SetupBlocks.BLOCKS.registerBlock(
                     "decoration_double_chest_" + woodType, props -> new DecorDoubleChestBlock(partRef::get, props),
-                    BlockBehaviour.Properties.of().strength(1.5f).pushReaction(PushReaction.BLOCK));
+                    SetupBlocks.woodProperties(woodType, 1.5f).pushReaction(PushReaction.BLOCK));
             SetupBlocks.ITEMS.registerSimpleBlockItem(block);
             return block;
         }).toList();
     }
     
     private static <B extends Block> DeferredBlock<B> registerSingleBlock(String pName, Function<BlockBehaviour.Properties, ? extends B> func, float pStrength) {
-        final DeferredBlock<B> block = SetupBlocks.BLOCKS.registerBlock(pName, func,
-                BlockBehaviour.Properties.of().strength(pStrength));
+        return SetupBlocks.registerBlockWithItem(pName, func, BlockBehaviour.Properties.of().strength(pStrength));
+    }
+    
+    private static <B extends Block> DeferredBlock<B> registerWoodenBlock(String pName, Function<BlockBehaviour.Properties, ? extends B> func, float pStrength, String pWoodType) {
+        return SetupBlocks.registerBlockWithItem(pName, func, SetupBlocks.woodProperties(pWoodType, pStrength));
+    }
+    
+    private static <B extends Block> DeferredBlock<B> registerBlockWithItem(String pName, Function<BlockBehaviour.Properties, ? extends B> func, BlockBehaviour.Properties pProperties) {
+        final DeferredBlock<B> block = SetupBlocks.BLOCKS.registerBlock(pName, func, pProperties);
         SetupBlocks.ITEMS.registerSimpleBlockItem(block);
         return block;
+    }
+    
+    private static BlockBehaviour.Properties woodProperties(String pWoodType, float pStrength) {
+        return BlockBehaviour.Properties.of().strength(pStrength).sound(SetupBlocks.soundOf(pWoodType))
+                .mapColor(SetupBlocks.mapColorOf(pWoodType));
+    }
+    
+    // Same map colors as the vanilla planks.
+    private static MapColor mapColorOf(String pWoodType) {
+        return switch (pWoodType) {
+            case "acacia" -> MapColor.COLOR_ORANGE;
+            case "bamboo" -> MapColor.COLOR_YELLOW;
+            case "birch" -> MapColor.SAND;
+            case "cherry" -> MapColor.TERRACOTTA_WHITE;
+            case "crimson" -> MapColor.CRIMSON_STEM;
+            case "dark_oak" -> MapColor.COLOR_BROWN;
+            case "jungle" -> MapColor.DIRT;
+            case "mangrove" -> MapColor.COLOR_RED;
+            case "spruce" -> MapColor.PODZOL;
+            case "warped" -> MapColor.WARPED_STEM;
+            default -> MapColor.WOOD;
+        };
+    }
+    
+    private static SoundType soundOf(String pWoodType) {
+        return switch (pWoodType) {
+            case "bamboo" -> SoundType.BAMBOO_WOOD;
+            case "cherry" -> SoundType.CHERRY_WOOD;
+            case "crimson", "warped" -> SoundType.NETHER_WOOD;
+            default -> SoundType.WOOD;
+        };
     }
     
     private SetupBlocks() {
