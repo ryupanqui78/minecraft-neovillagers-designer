@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "neovillagersdesigner:decoration_cauldron",
-    "neovillagersdesigner:decoration_water_cauldron",
-    "neovillagersdesigner:designer"
+    "neovillagersdesigner:decoration_water_cauldron"
   ]
 }

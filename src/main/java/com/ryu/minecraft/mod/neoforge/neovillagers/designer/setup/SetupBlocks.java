@@ -38,7 +38,7 @@ public class SetupBlocks {
     // Block
     public static final DeferredBlock<Block> DESIGNER = SetupBlocks.BLOCKS.registerBlock(DesignerBlock.BLOCK_NAME,
             DesignerBlock::new,
-            SetupBlocks.woodProperties("oak", 2.5f).requiresCorrectToolForDrops());
+            SetupBlocks.woodProperties("oak", 2.5f));
     
     // Item
     public static final DeferredItem<BlockItem> DESIGNER_ITEM = SetupBlocks.ITEMS
