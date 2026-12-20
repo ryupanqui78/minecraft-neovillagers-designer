@@ -25,81 +25,81 @@ Requires two blocks of stone (any type), one flower (any type), three wooden pla
     <td rowspan=3>1</td>
     <td>Emerald</td><td>2</td>
     <td>Biome dependent<br>Decoration Chest</td><td>3</td>
-    <td>8</td><td>4</td>
+    <td>8</td><td>2</td>
   </tr>
   <tr>
     <td>Emerald</td><td>1</td>
     <td>Flower Pot</td><td>3</td>
-    <td>6</td><td>4</td>
+    <td>6</td><td>2</td>
   </tr>
   <tr>
     <td>Biome dependent<br>Planks</td><td>6</td>
     <td>Emerald</td><td>1</td>
-    <td>8</td><td>4</td>
+    <td>8</td><td>2</td>
   </tr>
   <tr>
     <td rowspan=3>2</td>
     <td>Emerald</td><td>5</td>
     <td>Item Frame</td><td>1</td>
-    <td>12</td><td>6</td>
+    <td>12</td><td>5</td>
   </tr>
   <tr>
     <td>Emerald</td><td>2</td>
     <td>Biome dependent<br>Decoration Composter</td><td>3</td>
-    <td>8</td><td>4</td>
+    <td>8</td><td>5</td>
   </tr>
   <tr>
-    <td>Emerald</td><td>8</td>
+    <td>Emerald</td><td>4</td>
     <td>Bookshelf</td><td>1</td>
-    <td>12</td><td>2</td>
+    <td>12</td><td>5</td>
   </tr>
   <tr>
     <td rowspan=3>3</td>
     <td>Emerald</td><td>2</td>
     <td>Biome dependent<br>Decoration Barrel</td><td>3</td>
-    <td>8</td><td>4</td>
+    <td>8</td><td>10</td>
   </tr>
   <tr>
     <td>Emerald</td><td>2</td>
     <td>Any color blank Banner</td><td>1</td>
-    <td>6</td><td>4</td>
+    <td>6</td><td>10</td>
   </tr>
   <tr>
     <td>Emerald</td><td>1</td>
     <td>Chain</td><td>1</td>
-    <td>8</td><td>4</td>
+    <td>8</td><td>10</td>
   </tr>
   <tr>
     <td rowspan=3>4</td>
     <td>Emerald</td><td>3</td>
     <td>Decoration Box</td><td>2</td>
-    <td>8</td><td>6</td>
+    <td>8</td><td>15</td>
   </tr>
   <tr>
     <td>Emerald</td><td>3</td>
     <td>Decoration Transport Box</td><td>2</td>
-    <td>8</td><td>6</td>
+    <td>8</td><td>15</td>
   </tr>
   <tr>
     <td>Emerald</td><td>3</td>
     <td>Decoration Rustic Box</td><td>2</td>
-    <td>8</td><td>6</td>
+    <td>8</td><td>15</td>
   </tr>
   <tr>
     <td rowspan=3>5</td>
     <td>Emerald</td><td>1</td>
     <td>Decoration Cauldron</td><td>1</td>
-    <td>6</td><td>4</td>
+    <td>6</td><td>30</td>
   </tr>
   <tr>
     <td>Emerald</td><td>2</td>
     <td>Painting</td><td>3</td>
-    <td>6</td><td>4</td>
+    <td>6</td><td>30</td>
   </tr>
   <tr>
     <td>Emerald</td><td>1</td>
     <td>Armor Stand</td><td>2</td>
-    <td>6</td><td>4</td>
+    <td>6</td><td>30</td>
   </tr>
 </table>
 
