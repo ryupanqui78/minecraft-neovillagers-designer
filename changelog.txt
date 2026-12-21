@@ -1,3 +1,5 @@
+1.2.19-1.21.2
+ - Restricting the supported Minecraft version to 1.21.2 and 1.21.3 only, as it does not work on 1.21.4 or later.
 1.2.16-1.21.2
  - Adding Barrels based in the wood.
  - Adding Chest based in the wood.
