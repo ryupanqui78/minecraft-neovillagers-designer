@@ -30,8 +30,14 @@ public class ServerDesignerRecipeInputs implements DesignerRecipeInputs {
         final MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server != null) { // Should never be null
             this.recipes = new ArrayList<>();
-            this.recipeManager.recipeMap().byType(SetupRecipeType.DESIGNER.get())
-                    .forEach(element -> this.recipes.add(element));
+            this.recipeManager.getRecipes().forEach(holder -> {
+                if (holder.value().getType() == SetupRecipeType.DESIGNER.get()) {
+                    // The recipe type guarantees the value is a DesignerRecipe.
+                    @SuppressWarnings("unchecked")
+                    final RecipeHolder<DesignerRecipe> designerHolder = (RecipeHolder<DesignerRecipe>) holder;
+                    this.recipes.add(designerHolder);
+                }
+            });
         }
     }
     

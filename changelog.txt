@@ -1,5 +1,20 @@
-1.2.16-1.21.3:
- - Updating to Minecraft 1.21.3.
+1.2.16-1.21.2
+ - Adding Barrels based in the wood.
+ - Adding Chest based in the wood.
+ - Adding Composter based in wood.
+ - Adding Double-chest based in wood.
+ - Fixing Double-chest breaking.
+ - Adding advancement for designer blocks.
+ - Fixing double-chest behavior and lighting, mining tools, item upgrade and composter recipe.
+ - Adding rotation and mirroring to the barrel, chest, designer table and both halves of the double chest.
+ - Fixing documentation and trade issues.
+ - Fixing issues with mouse.
+ - Wooden blocks now use sounds and map colors matching their wood type.
+ - Rebalancing designer villager XP and bookshelf price and fixing issue with scrollbar.
+ - Designer table now drops by hand and is mined with an axe, and designer villagers use a work sound.
+ - Fixing chest lid flicker and adjusting block textures.
+1.2.15-1.21.2
+ - Updating to Minecraft 1.21.2.
 1.1.15-1.21.1:
  - Updating to Minecraft 1.21.1.
 1.0.14-1.20.6:

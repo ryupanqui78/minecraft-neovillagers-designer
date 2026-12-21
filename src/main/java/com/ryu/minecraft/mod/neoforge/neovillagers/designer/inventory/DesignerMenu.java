@@ -33,18 +33,20 @@ public class DesignerMenu extends AbstractContainerMenu {
     private static final int INV_SLOT_START = 2;
     private static final int USE_ROW_SLOT_END = 38;
     
-    private final DataSlot selectedRecipeIndex = DataSlot.standalone();
+    protected static SingleRecipeInput createRecipeInput(Container container) {
+        return new SingleRecipeInput(container.getItem(0));
+    }
+    
     private final ContainerLevelAccess access;
-    private final Level level;
     private final Slot inputSlot;
+    private final Level level;
     private final Slot resultSlot;
     private final ResultContainer resultContainer = new ResultContainer();
+    private final DataSlot selectedRecipeIndex = DataSlot.standalone();
     
     private ItemStack input = ItemStack.EMPTY;
     private long lastSoundTime;
-    
-    protected List<RecipeHolder<DesignerRecipe>> recipes = Lists.newArrayList();
-    
+    private List<RecipeHolder<DesignerRecipe>> recipes = Lists.newArrayList();
     Runnable slotUpdateListener = () -> {
     };
     
@@ -98,8 +100,9 @@ public class DesignerMenu extends AbstractContainerMenu {
         return true;
     }
     
-    private SingleRecipeInput createRecipeInput(Container container) {
-        return new SingleRecipeInput(container.getItem(0));
+    private ItemStack getItemStackFromIndex(int index, Level level) {
+        final RecipeHolder<DesignerRecipe> recipeholder = this.recipes.get(index);
+        return recipeholder.value().assemble(DesignerMenu.createRecipeInput(this.container), level.registryAccess());
     }
     
     public int getNumRecipes() {
@@ -108,10 +111,6 @@ public class DesignerMenu extends AbstractContainerMenu {
     
     public int getSelectedRecipeIndex() {
         return this.selectedRecipeIndex.get();
-    }
-    
-    public List<RecipeHolder<DesignerRecipe>> getVisibleRecipes() {
-        return this.recipes;
     }
     
     public boolean hasInputItem() {
@@ -124,17 +123,17 @@ public class DesignerMenu extends AbstractContainerMenu {
     
     public void onTake(Player pPlayer, ItemStack pStack) {
         pStack.onCraftedBy(pPlayer.level(), pPlayer, pStack.getCount());
-        this.resultContainer.awardUsedRecipes(pPlayer, List.of(this.inputSlot.getItem()));
+        DesignerMenu.this.resultContainer.awardUsedRecipes(pPlayer, List.of(this.inputSlot.getItem()));
         final ItemStack itemstack = DesignerMenu.this.inputSlot.remove(1);
         if (!itemstack.isEmpty()) {
-            this.setupResultSlot();
+            DesignerMenu.this.setupResultSlot();
         }
         
         this.access.execute((pLevel, pPos) -> {
             final long l = pLevel.getGameTime();
-            if (this.lastSoundTime != l) {
+            if (DesignerMenu.this.lastSoundTime != l) {
                 pLevel.playSound(null, pPos, SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 1.0F, 1.0F);
-                this.lastSoundTime = l;
+                DesignerMenu.this.lastSoundTime = l;
             }
         });
     }
@@ -173,9 +172,10 @@ public class DesignerMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(itemstack1, DesignerMenu.INV_SLOT_START, DesignerMenu.USE_ROW_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (DesignerRecipes.inputs(this.level).test(itemstack1)
-                && !this.moveItemStackTo(itemstack1, 0, 1, false)) {
-            return ItemStack.EMPTY;
+        } else if (DesignerRecipes.inputs(this.level).test(itemstack1)) {
+            if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
+                return ItemStack.EMPTY;
+            }
         } else if (this.quickMoveInventory(pIndex, itemstack1)) {
             return ItemStack.EMPTY;
         }
@@ -190,6 +190,10 @@ public class DesignerMenu extends AbstractContainerMenu {
         }
         
         slot.onTake(pPlayer, itemstack1);
+        // Taking the result already consumed the input: drop whatever did not fit in the inventory.
+        if (pIndex == 1) {
+            pPlayer.drop(itemstack1, false);
+        }
         this.broadcastChanges();
         
         return itemstack;
@@ -207,12 +211,11 @@ public class DesignerMenu extends AbstractContainerMenu {
     }
     
     protected void setupResultSlot() {
-        if (!this.recipes.isEmpty() && this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
-            final RecipeHolder<DesignerRecipe> recipeholder = this.recipes.get(this.selectedRecipeIndex.get());
-            final ItemStack itemStack = recipeholder.value().assemble(this.createRecipeInput(this.container),
-                    this.level.registryAccess());
+        final int index = this.selectedRecipeIndex.get();
+        if (!this.recipes.isEmpty() && this.isValidRecipeIndex(index)) {
+            final ItemStack itemStack = this.getItemStackFromIndex(index, this.level);
             if (itemStack.isItemEnabled(this.level.enabledFeatures())) {
-                this.resultContainer.setRecipeUsed(recipeholder);
+                this.resultContainer.setRecipeUsed(this.recipes.get(index));
                 this.resultSlot.set(itemStack);
             } else {
                 this.resultSlot.set(ItemStack.EMPTY);
@@ -229,9 +232,9 @@ public class DesignerMenu extends AbstractContainerMenu {
         final ItemStack itemstack = this.inputSlot.getItem();
         if (!itemstack.is(this.input.getItem())) {
             this.input = itemstack.copy();
+            this.recipes = Lists.newArrayList();
             this.selectedRecipeIndex.set(-1);
             this.resultSlot.set(ItemStack.EMPTY);
-            this.recipes = Lists.newArrayList();
             if (!itemstack.isEmpty()) {
                 this.recipes = DesignerRecipes.inputs(this.level).recipes().stream()
                         .filter(holder -> holder.value().input().test(itemstack)).toList();
@@ -242,6 +245,14 @@ public class DesignerMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player pPlayer) {
         return AbstractContainerMenu.stillValid(this.access, pPlayer, SetupBlocks.DESIGNER.get());
+    }
+    
+    public List<RecipeHolder<DesignerRecipe>> getRecipes() {
+        return this.recipes;
+    }
+    
+    public List<RecipeHolder<DesignerRecipe>> getVisibleRecipes() {
+        return this.recipes;
     }
     
 }
