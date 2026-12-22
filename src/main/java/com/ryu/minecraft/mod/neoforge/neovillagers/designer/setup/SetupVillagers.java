@@ -29,7 +29,7 @@ public class SetupVillagers {
             .register(Designer.ENTITY_NAME,
                     () -> new VillagerProfession(Designer.ENTITY_NAME, x -> x.is(SetupVillagers.DESIGNER_POI.getKey()),
                             x -> x.is(SetupVillagers.DESIGNER_POI.getKey()), ImmutableSet.of(), ImmutableSet.of(),
-                            SoundEvents.VILLAGER_CELEBRATE));
+                            SoundEvents.VILLAGER_WORK_CARTOGRAPHER));
     
     public static void register(IEventBus eventBus) {
         SetupVillagers.POI_TYPES.register(eventBus);

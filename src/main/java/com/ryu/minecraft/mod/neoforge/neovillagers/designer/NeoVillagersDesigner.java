@@ -1,8 +1,5 @@
 package com.ryu.minecraft.mod.neoforge.neovillagers.designer;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.client.ClientDesignerRecipes;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.client.ClientboundDesignerRecipesPayload;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.server.ServerDesignerRecipes;
@@ -19,7 +16,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.RegisterRecipeBookSearchCategoriesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -30,13 +26,10 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class NeoVillagersDesigner {
     
     public static final String MODID = "neovillagersdesigner";
-    public static final Logger LOGGER = LogUtils.getLogger();
-    
     public static final ExtendedRecipeBookCategory SEARCH_CATEGORY = new ExtendedRecipeBookCategory() {
     };
     
     public NeoVillagersDesigner(IEventBus modEventBus, ModContainer modContainer) {
-        NeoVillagersDesigner.LOGGER.debug("Loading NeoVillagers Designer mod");
         SetupBlocks.BLOCKS.register(modEventBus);
         SetupBlocks.ITEMS.register(modEventBus);
         
@@ -47,13 +40,12 @@ public class NeoVillagersDesigner {
         NeoForge.EVENT_BUS.register(ServerDesignerRecipes.class);
         NeoForge.EVENT_BUS.addListener(ServerDesignerRecipes::onPlayerLoggedIn);
         
+        SetupRecipeType.RECIPE_BOOK_CATEGORIES.register(modEventBus);
         SetupRecipeType.RECIPE_TYPES.register(modEventBus);
         SetupRecipeSerializer.REGISTER.register(modEventBus);
         
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(this::registerPayloadHandlersEvent);
-        
-        modContainer.registerConfig(ModConfig.Type.COMMON, NeoVillagersDesignerConfig.SPEC);
     }
     
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -72,4 +64,5 @@ public class NeoVillagersDesigner {
     public void registerSearchCategories(RegisterRecipeBookSearchCategoriesEvent event) {
         event.register(NeoVillagersDesigner.SEARCH_CATEGORY, SetupRecipeType.DESIGNER_CATEGORY.get());
     }
+    
 }
