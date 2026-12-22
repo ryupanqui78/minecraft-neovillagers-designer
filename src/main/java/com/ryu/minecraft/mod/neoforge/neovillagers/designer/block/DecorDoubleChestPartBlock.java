@@ -80,16 +80,24 @@ public class DecorDoubleChestPartBlock extends Block {
     }
     
     @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        // The part has no item of its own: picking it gives the double chest.
+        final BlockState mainState = level
+                .getBlockState(pos.relative(state.getValue(DecorDoubleChestPartBlock.FACING)));
+        return new ItemStack(mainState.getBlock());
+    }
+    
+    @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
         return this.getShape(state);
     }
+    
+    // ----- Survival / automatic removal -----
     
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
-    
-    // ----- Survival / automatic removal -----
     
     private VoxelShape getShape(BlockState state) {
         // FACING points back to the main block; the part block is on the OPPOSITE side.
@@ -114,33 +122,13 @@ public class DecorDoubleChestPartBlock extends Block {
         return this.getShape(state);
     }
     
-    @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
-        // The part has no item of its own: picking it gives the double chest.
-        final BlockState mainState = level
-                .getBlockState(pos.relative(state.getValue(DecorDoubleChestPartBlock.FACING)));
-        return new ItemStack(mainState.getBlock());
-    }
-    
     // ----- Turning -----
     
     @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
-        // The part cannot be turned on its own: undo a change that makes it point away from its main block.
-        if (oldState.is(this) && !this.pointsAtMain(state, level, pos) && this.pointsAtMain(oldState, level, pos)) {
-            level.setBlock(pos, oldState, Block.UPDATE_ALL);
-        }
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DecorDoubleChestPartBlock.FACING,
+                mirror.mirror(state.getValue(DecorDoubleChestPartBlock.FACING)));
     }
-    
-    private boolean pointsAtMain(BlockState state, Level level, BlockPos pos) {
-        final Direction toMain = state.getValue(DecorDoubleChestPartBlock.FACING);
-        final BlockState mainState = level.getBlockState(pos.relative(toMain));
-        return (mainState.getBlock() instanceof DecorDoubleChestBlock)
-                && (DecorDoubleChestBlock.getNeighborDirection(mainState) == toMain.getOpposite());
-    }
-    
-    // ----- Break delegation -----
     
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
@@ -160,15 +148,22 @@ public class DecorDoubleChestPartBlock extends Block {
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
     
-    // ----- No drops -----
+    // ----- Break delegation -----
+    
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tick, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
-        // Without its part block the chest cannot stay: returning air breaks it and drops the item.
-        if (direction == state.getValue(DecorDoubleChestPartBlock.FACING)
-                && !(neighborState.getBlock() instanceof DecorDoubleChestBlock)) {
-            return Blocks.AIR.defaultBlockState();
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        // The part cannot be turned on its own: undo a change that makes it point away from its main block.
+        if (oldState.is(this) && !this.pointsAtMain(state, level, pos) && this.pointsAtMain(oldState, level, pos)) {
+            level.setBlock(pos, oldState, Block.UPDATE_ALL);
         }
-        return super.updateShape(state, level, tick, pos, direction, neighborPos, neighborState, random);
+    }
+    
+    private boolean pointsAtMain(BlockState state, Level level, BlockPos pos) {
+        final Direction toMain = state.getValue(DecorDoubleChestPartBlock.FACING);
+        final BlockState mainState = level.getBlockState(pos.relative(toMain));
+        return (mainState.getBlock() instanceof DecorDoubleChestBlock)
+                && (DecorDoubleChestBlock.getNeighborDirection(mainState) == toMain.getOpposite());
     }
     
     @Override
@@ -177,10 +172,15 @@ public class DecorDoubleChestPartBlock extends Block {
                 rotation.rotate(state.getValue(DecorDoubleChestPartBlock.FACING)));
     }
     
+    // ----- No drops -----
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(DecorDoubleChestPartBlock.FACING,
-                mirror.mirror(state.getValue(DecorDoubleChestPartBlock.FACING)));
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tick, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        // Without its part block the chest cannot stay: returning air breaks it and drops the item.
+        if ((direction == state.getValue(DecorDoubleChestPartBlock.FACING))
+                && !(neighborState.getBlock() instanceof DecorDoubleChestBlock)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, level, tick, pos, direction, neighborPos, neighborState, random);
     }
     
 }

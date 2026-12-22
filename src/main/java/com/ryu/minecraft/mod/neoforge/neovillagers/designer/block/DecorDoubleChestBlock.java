@@ -104,6 +104,14 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
     }
     
     @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        // The part is always clockwise of FACING, so derive FACING from where the part lands. This keeps the chest
+        // in one piece, at the cost of its front facing the opposite way.
+        final Direction partDir = mirror.mirror(DecorDoubleChestBlock.getNeighborDirection(state));
+        return state.setValue(DecorChestBlock.FACING, partDir.getCounterClockWise());
+    }
+    
+    @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         final Direction neighborDir = DecorDoubleChestBlock.getNeighborDirection(state);
@@ -144,14 +152,6 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, level, tick, pos, direction, neighborPos, neighborState, random);
-    }
-    
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        // The part is always clockwise of FACING, so derive FACING from where the part lands. This keeps the chest
-        // in one piece, at the cost of its front facing the opposite way.
-        final Direction partDir = mirror.mirror(DecorDoubleChestBlock.getNeighborDirection(state));
-        return state.setValue(DecorChestBlock.FACING, partDir.getCounterClockWise());
     }
     
 }

@@ -37,8 +37,8 @@ public class EmeraldForItemVillagerType implements VillagerTrades.ItemListing {
     @Override
     public MerchantOffer getOffer(Entity pTrader, RandomSource pRandom) {
         if (pTrader instanceof final VillagerDataHolder villagerdataholder) {
-            final ItemCost itemstack = new ItemCost(this.trades.getOrDefault(villagerdataholder.getVillagerData().getType(), this.fallback),
-                    this.cost);
+            final ItemCost itemstack = new ItemCost(
+                    this.trades.getOrDefault(villagerdataholder.getVillagerData().getType(), this.fallback), this.cost);
             return new MerchantOffer(itemstack, new ItemStack(Items.EMERALD), this.maxUses, this.villagerXp, 0.05F);
         } else {
             return null;

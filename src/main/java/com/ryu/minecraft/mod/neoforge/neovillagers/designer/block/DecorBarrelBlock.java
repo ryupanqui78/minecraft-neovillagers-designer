@@ -73,13 +73,13 @@ public class DecorBarrelBlock extends Block {
     }
     
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(DecorBarrelBlock.FACING, rotation.rotate(state.getValue(DecorBarrelBlock.FACING)));
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DecorBarrelBlock.FACING, mirror.mirror(state.getValue(DecorBarrelBlock.FACING)));
     }
     
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(DecorBarrelBlock.FACING, mirror.mirror(state.getValue(DecorBarrelBlock.FACING)));
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(DecorBarrelBlock.FACING, rotation.rotate(state.getValue(DecorBarrelBlock.FACING)));
     }
     
 }

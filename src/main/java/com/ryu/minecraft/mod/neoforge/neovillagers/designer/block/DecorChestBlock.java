@@ -48,13 +48,13 @@ public class DecorChestBlock extends Block {
     }
     
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(DecorChestBlock.FACING, rotation.rotate(state.getValue(DecorChestBlock.FACING)));
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DecorChestBlock.FACING, mirror.mirror(state.getValue(DecorChestBlock.FACING)));
     }
     
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(DecorChestBlock.FACING, mirror.mirror(state.getValue(DecorChestBlock.FACING)));
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(DecorChestBlock.FACING, rotation.rotate(state.getValue(DecorChestBlock.FACING)));
     }
     
 }

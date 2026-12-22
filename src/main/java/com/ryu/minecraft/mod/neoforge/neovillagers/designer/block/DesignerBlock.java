@@ -65,12 +65,8 @@ public class DesignerBlock extends Block {
     }
     
     @Override
-    protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
-        if (!pLevel.isClientSide && (pPlayer instanceof ServerPlayer)) {
-            pPlayer.openMenu(pState.getMenuProvider(pLevel, pPos));
-            return InteractionResult.CONSUME;
-        }
-        return InteractionResult.SUCCESS;
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.setValue(DesignerBlock.FACING, mirror.mirror(state.getValue(DesignerBlock.FACING)));
     }
     
     @Override
@@ -79,8 +75,12 @@ public class DesignerBlock extends Block {
     }
     
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(DesignerBlock.FACING, mirror.mirror(state.getValue(DesignerBlock.FACING)));
+    protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
+        if (!pLevel.isClientSide && (pPlayer instanceof ServerPlayer)) {
+            pPlayer.openMenu(pState.getMenuProvider(pLevel, pPos));
+            return InteractionResult.CONSUME;
+        }
+        return InteractionResult.SUCCESS;
     }
     
 }

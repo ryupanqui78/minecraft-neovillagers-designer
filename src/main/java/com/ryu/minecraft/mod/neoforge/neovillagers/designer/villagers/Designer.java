@@ -34,13 +34,14 @@ public class Designer extends Worker {
     @Override
     protected ItemListing[] getLevel1() {
         final ItemListing option1 = new ItemForEmeraldVillagerType(2, 3, 8, 2,
-                ImmutableMap.<VillagerType, Item> builder().put(VillagerType.PLAINS, CHESTS.get("decoration_chest_oak"))
-                        .put(VillagerType.TAIGA, CHESTS.get("decoration_chest_spruce"))
-                        .put(VillagerType.SNOW, CHESTS.get("decoration_chest_spruce"))
-                        .put(VillagerType.DESERT, CHESTS.get("decoration_chest_oak"))
-                        .put(VillagerType.JUNGLE, CHESTS.get("decoration_chest_jungle"))
-                        .put(VillagerType.SAVANNA, CHESTS.get("decoration_chest_acacia"))
-                        .put(VillagerType.SWAMP, CHESTS.get("decoration_chest_mangrove")).build());
+                ImmutableMap.<VillagerType, Item> builder()
+                        .put(VillagerType.PLAINS, Designer.CHESTS.get("decoration_chest_oak"))
+                        .put(VillagerType.TAIGA, Designer.CHESTS.get("decoration_chest_spruce"))
+                        .put(VillagerType.SNOW, Designer.CHESTS.get("decoration_chest_spruce"))
+                        .put(VillagerType.DESERT, Designer.CHESTS.get("decoration_chest_oak"))
+                        .put(VillagerType.JUNGLE, Designer.CHESTS.get("decoration_chest_jungle"))
+                        .put(VillagerType.SAVANNA, Designer.CHESTS.get("decoration_chest_acacia"))
+                        .put(VillagerType.SWAMP, Designer.CHESTS.get("decoration_chest_mangrove")).build());
         final ItemListing option2 = new ItemForEmeraldTradeOffer(Items.FLOWER_POT, 1, 3, 6, 2);
         final ItemListing option3 = new EmeraldForItemVillagerType(6, 8, 2,
                 ImmutableMap.<VillagerType, Item> builder().put(VillagerType.PLAINS, Items.OAK_PLANKS)
@@ -57,13 +58,13 @@ public class Designer extends Worker {
         final ItemListing option1 = new ItemForEmeraldTradeOffer(Items.ITEM_FRAME, 5, 1, 12, 5);
         final ItemListing option2 = new ItemForEmeraldVillagerType(2, 3, 8, 5,
                 ImmutableMap.<VillagerType, Item> builder()
-                        .put(VillagerType.PLAINS, COMPOSTERS.get("decoration_composter_oak"))
-                        .put(VillagerType.TAIGA, COMPOSTERS.get("decoration_composter_spruce"))
-                        .put(VillagerType.SNOW, COMPOSTERS.get("decoration_composter_spruce"))
-                        .put(VillagerType.DESERT, COMPOSTERS.get("decoration_composter_oak"))
-                        .put(VillagerType.JUNGLE, COMPOSTERS.get("decoration_composter_jungle"))
-                        .put(VillagerType.SAVANNA, COMPOSTERS.get("decoration_composter_acacia"))
-                        .put(VillagerType.SWAMP, COMPOSTERS.get("decoration_composter_mangrove")).build());
+                        .put(VillagerType.PLAINS, Designer.COMPOSTERS.get("decoration_composter_oak"))
+                        .put(VillagerType.TAIGA, Designer.COMPOSTERS.get("decoration_composter_spruce"))
+                        .put(VillagerType.SNOW, Designer.COMPOSTERS.get("decoration_composter_spruce"))
+                        .put(VillagerType.DESERT, Designer.COMPOSTERS.get("decoration_composter_oak"))
+                        .put(VillagerType.JUNGLE, Designer.COMPOSTERS.get("decoration_composter_jungle"))
+                        .put(VillagerType.SAVANNA, Designer.COMPOSTERS.get("decoration_composter_acacia"))
+                        .put(VillagerType.SWAMP, Designer.COMPOSTERS.get("decoration_composter_mangrove")).build());
         final ItemListing option3 = new ItemForEmeraldTradeOffer(Items.BOOKSHELF, 4, 1, 12, 5);
         
         return new VillagerTrades.ItemListing[] { option1, option2, option3, };
@@ -90,13 +91,13 @@ public class Designer extends Worker {
         listItems.add(Items.YELLOW_BANNER);
         final ItemListing option1 = new ItemForEmeraldVillagerType(2, 3, 8, 10,
                 ImmutableMap.<VillagerType, Item> builder()
-                        .put(VillagerType.PLAINS, BARRELS.get("decoration_barrel_oak"))
-                        .put(VillagerType.TAIGA, BARRELS.get("decoration_barrel_spruce"))
-                        .put(VillagerType.SNOW, BARRELS.get("decoration_barrel_spruce"))
-                        .put(VillagerType.DESERT, BARRELS.get("decoration_barrel_oak"))
-                        .put(VillagerType.JUNGLE, BARRELS.get("decoration_barrel_jungle"))
-                        .put(VillagerType.SAVANNA, BARRELS.get("decoration_barrel_acacia"))
-                        .put(VillagerType.SWAMP, BARRELS.get("decoration_barrel_mangrove")).build());
+                        .put(VillagerType.PLAINS, Designer.BARRELS.get("decoration_barrel_oak"))
+                        .put(VillagerType.TAIGA, Designer.BARRELS.get("decoration_barrel_spruce"))
+                        .put(VillagerType.SNOW, Designer.BARRELS.get("decoration_barrel_spruce"))
+                        .put(VillagerType.DESERT, Designer.BARRELS.get("decoration_barrel_oak"))
+                        .put(VillagerType.JUNGLE, Designer.BARRELS.get("decoration_barrel_jungle"))
+                        .put(VillagerType.SAVANNA, Designer.BARRELS.get("decoration_barrel_acacia"))
+                        .put(VillagerType.SWAMP, Designer.BARRELS.get("decoration_barrel_mangrove")).build());
         final ItemListing option2 = new RandomItemForEmeraldTradeOffer(2, 6, 10, listItems);
         final ItemListing option3 = new ItemForEmeraldTradeOffer(Items.CHAIN, 1, 1, 8, 10);
         

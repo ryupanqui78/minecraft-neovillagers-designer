@@ -37,8 +37,7 @@ public class SetupBlocks {
     
     // Block
     public static final DeferredBlock<Block> DESIGNER = SetupBlocks.BLOCKS.registerBlock(DesignerBlock.BLOCK_NAME,
-            DesignerBlock::new,
-            SetupBlocks.woodProperties("oak", 2.5f));
+            DesignerBlock::new, SetupBlocks.woodProperties("oak", 2.5f));
     
     // Item
     public static final DeferredItem<BlockItem> DESIGNER_ITEM = SetupBlocks.ITEMS
@@ -70,8 +69,7 @@ public class SetupBlocks {
         LIST_DECOR_DOUBLE_CHEST_PART_BLOCKS = SetupBlocks.WOOD_TYPES.stream()
                 .map(woodType -> SetupBlocks.BLOCKS.<DecorDoubleChestPartBlock> registerBlock(
                         "decoration_double_chest_part_" + woodType, DecorDoubleChestPartBlock::new,
-                        SetupBlocks.woodProperties(woodType, 1.5f).noLootTable()
-                        .pushReaction(PushReaction.BLOCK)))
+                        SetupBlocks.woodProperties(woodType, 1.5f).noLootTable().pushReaction(PushReaction.BLOCK)))
                 .toList();
         LIST_DECOR_DOUBLE_CHEST_BLOCKS = SetupBlocks.registerDecorDoubleChestBlocks();
         SetupBlocks.BLOCKS.addAlias(
@@ -94,24 +92,42 @@ public class SetupBlocks {
                 ResourceLocation.fromNamespaceAndPath(NeoVillagersDesigner.MODID, "decoration_composter_oak"));
     }
     
+    // Same map colors as the vanilla planks.
+    private static MapColor mapColorOf(String pWoodType) {
+        return switch (pWoodType) {
+        case "acacia" -> MapColor.COLOR_ORANGE;
+        case "bamboo" -> MapColor.COLOR_YELLOW;
+        case "birch" -> MapColor.SAND;
+        case "cherry" -> MapColor.TERRACOTTA_WHITE;
+        case "crimson" -> MapColor.CRIMSON_STEM;
+        case "dark_oak" -> MapColor.COLOR_BROWN;
+        case "jungle" -> MapColor.DIRT;
+        case "mangrove" -> MapColor.COLOR_RED;
+        case "spruce" -> MapColor.PODZOL;
+        case "warped" -> MapColor.WARPED_STEM;
+        default -> MapColor.WOOD;
+        };
+    }
+    
+    private static <B extends Block> DeferredBlock<B> registerBlockWithItem(String pName, Function<BlockBehaviour.Properties, ? extends B> func, BlockBehaviour.Properties pProperties) {
+        final DeferredBlock<B> block = SetupBlocks.BLOCKS.registerBlock(pName, func, pProperties);
+        SetupBlocks.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+    
     private static List<DeferredBlock<DecorBarrelBlock>> registerDecorBarrelBlocks() {
         return SetupBlocks.WOOD_TYPES.stream().map(woodType -> SetupBlocks
-                .registerWoodenBlock("decoration_barrel_" + woodType, DecorBarrelBlock::new, 1.5f, woodType))
-                .toList();
+                .registerWoodenBlock("decoration_barrel_" + woodType, DecorBarrelBlock::new, 1.5f, woodType)).toList();
     }
     
     private static List<DeferredBlock<DecorChestBlock>> registerDecorChestBlocks() {
-        return SetupBlocks.WOOD_TYPES.stream().map(
-                woodType -> SetupBlocks.registerWoodenBlock("decoration_chest_" + woodType, DecorChestBlock::new, 1.2f,
-                        woodType))
-                .toList();
+        return SetupBlocks.WOOD_TYPES.stream().map(woodType -> SetupBlocks
+                .registerWoodenBlock("decoration_chest_" + woodType, DecorChestBlock::new, 1.2f, woodType)).toList();
     }
     
     private static List<DeferredBlock<Block>> registerDecorCompostertBlocks() {
-        return SetupBlocks.WOOD_TYPES.stream()
-                .map(woodType -> SetupBlocks.registerWoodenBlock("decoration_composter_" + woodType, Block::new, 1.0f,
-                        woodType))
-                .toList();
+        return SetupBlocks.WOOD_TYPES.stream().map(woodType -> SetupBlocks
+                .registerWoodenBlock("decoration_composter_" + woodType, Block::new, 1.0f, woodType)).toList();
     }
     
     private static List<DeferredBlock<DecorDoubleChestBlock>> registerDecorDoubleChestBlocks() {
@@ -135,41 +151,18 @@ public class SetupBlocks {
         return SetupBlocks.registerBlockWithItem(pName, func, SetupBlocks.woodProperties(pWoodType, pStrength));
     }
     
-    private static <B extends Block> DeferredBlock<B> registerBlockWithItem(String pName, Function<BlockBehaviour.Properties, ? extends B> func, BlockBehaviour.Properties pProperties) {
-        final DeferredBlock<B> block = SetupBlocks.BLOCKS.registerBlock(pName, func, pProperties);
-        SetupBlocks.ITEMS.registerSimpleBlockItem(block);
-        return block;
+    private static SoundType soundOf(String pWoodType) {
+        return switch (pWoodType) {
+        case "bamboo" -> SoundType.BAMBOO_WOOD;
+        case "cherry" -> SoundType.CHERRY_WOOD;
+        case "crimson", "warped" -> SoundType.NETHER_WOOD;
+        default -> SoundType.WOOD;
+        };
     }
     
     private static BlockBehaviour.Properties woodProperties(String pWoodType, float pStrength) {
         return BlockBehaviour.Properties.of().strength(pStrength).sound(SetupBlocks.soundOf(pWoodType))
                 .mapColor(SetupBlocks.mapColorOf(pWoodType));
-    }
-    
-    // Same map colors as the vanilla planks.
-    private static MapColor mapColorOf(String pWoodType) {
-        return switch (pWoodType) {
-            case "acacia" -> MapColor.COLOR_ORANGE;
-            case "bamboo" -> MapColor.COLOR_YELLOW;
-            case "birch" -> MapColor.SAND;
-            case "cherry" -> MapColor.TERRACOTTA_WHITE;
-            case "crimson" -> MapColor.CRIMSON_STEM;
-            case "dark_oak" -> MapColor.COLOR_BROWN;
-            case "jungle" -> MapColor.DIRT;
-            case "mangrove" -> MapColor.COLOR_RED;
-            case "spruce" -> MapColor.PODZOL;
-            case "warped" -> MapColor.WARPED_STEM;
-            default -> MapColor.WOOD;
-        };
-    }
-    
-    private static SoundType soundOf(String pWoodType) {
-        return switch (pWoodType) {
-            case "bamboo" -> SoundType.BAMBOO_WOOD;
-            case "cherry" -> SoundType.CHERRY_WOOD;
-            case "crimson", "warped" -> SoundType.NETHER_WOOD;
-            default -> SoundType.WOOD;
-        };
     }
     
     private SetupBlocks() {
