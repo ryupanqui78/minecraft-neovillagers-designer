@@ -20,7 +20,7 @@ public class SetupRecipeType {
             NeoVillagersDesigner.MODID);
     
     public static final Supplier<RecipeBookCategory> DESIGNER_CATEGORY = SetupRecipeType.RECIPE_BOOK_CATEGORIES
-            .register("designeer", RecipeBookCategory::new);
+            .register("designer", RecipeBookCategory::new);
     
     public static final Supplier<RecipeType<DesignerRecipe>> DESIGNER = SetupRecipeType.RECIPE_TYPES
             .register(DesignerRecipe.RECIPE_NAME, () -> RecipeType.<DesignerRecipe> simple(

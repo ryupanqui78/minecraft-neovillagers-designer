@@ -33,18 +33,16 @@ public class DesignerMenu extends AbstractContainerMenu {
     private static final int INV_SLOT_START = 2;
     private static final int USE_ROW_SLOT_END = 38;
     
-    private final DataSlot selectedRecipeIndex = DataSlot.standalone();
     private final ContainerLevelAccess access;
-    private final Level level;
     private final Slot inputSlot;
+    private final Level level;
     private final Slot resultSlot;
     private final ResultContainer resultContainer = new ResultContainer();
+    private final DataSlot selectedRecipeIndex = DataSlot.standalone();
     
     private ItemStack input = ItemStack.EMPTY;
     private long lastSoundTime;
-    
-    protected List<RecipeHolder<DesignerRecipe>> recipes = Lists.newArrayList();
-    
+    private List<RecipeHolder<DesignerRecipe>> recipes = Lists.newArrayList();
     Runnable slotUpdateListener = () -> {
     };
     
@@ -173,9 +171,10 @@ public class DesignerMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(itemstack1, DesignerMenu.INV_SLOT_START, DesignerMenu.USE_ROW_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (DesignerRecipes.inputs(this.level).test(itemstack1)
-                && !this.moveItemStackTo(itemstack1, 0, 1, false)) {
-            return ItemStack.EMPTY;
+        } else if (DesignerRecipes.inputs(this.level).test(itemstack1)) {
+            if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
+                return ItemStack.EMPTY;
+            }
         } else if (this.quickMoveInventory(pIndex, itemstack1)) {
             return ItemStack.EMPTY;
         }
@@ -190,6 +189,10 @@ public class DesignerMenu extends AbstractContainerMenu {
         }
         
         slot.onTake(pPlayer, itemstack1);
+        // Taking the result already consumed the input: drop whatever did not fit in the inventory.
+        if (pIndex == 1) {
+            pPlayer.drop(itemstack1, false);
+        }
         this.broadcastChanges();
         
         return itemstack;
@@ -229,9 +232,9 @@ public class DesignerMenu extends AbstractContainerMenu {
         final ItemStack itemstack = this.inputSlot.getItem();
         if (!itemstack.is(this.input.getItem())) {
             this.input = itemstack.copy();
+            this.recipes = Lists.newArrayList();
             this.selectedRecipeIndex.set(-1);
             this.resultSlot.set(ItemStack.EMPTY);
-            this.recipes = Lists.newArrayList();
             if (!itemstack.isEmpty()) {
                 this.recipes = DesignerRecipes.inputs(this.level).recipes().stream()
                         .filter(holder -> holder.value().input().test(itemstack)).toList();
