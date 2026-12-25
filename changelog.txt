@@ -1,3 +1,5 @@
+1.5.19-1.21.6
+ - Supporting Minecraft 1.21.6, 1.21.7 and 1.21.8.
 1.5.17-1.21.6
  - Adding Barrels based in the wood.
  - Adding Chest based in the wood.
