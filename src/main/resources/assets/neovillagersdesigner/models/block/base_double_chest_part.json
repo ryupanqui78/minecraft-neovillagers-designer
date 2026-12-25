@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "hidden": "neovillagersdesigner:block/transparent"
+  },
+  "elements": [
+    {
+      "from": [-15, 0, 1],
+      "to": [15, 10, 15],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#hidden" }
+      }
+    },
+    {
+      "from": [-15, 9, 1],
+      "to": [15, 14, 15],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#hidden" }
+      }
+    },
+    {
+      "from": [-1, 8, 0],
+      "to": [1, 11, 1],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#hidden" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#hidden" }
+      }
+    }
+  ]
+}

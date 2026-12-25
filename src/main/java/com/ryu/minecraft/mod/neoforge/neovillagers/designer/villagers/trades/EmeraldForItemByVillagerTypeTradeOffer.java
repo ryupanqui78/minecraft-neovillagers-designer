@@ -1,11 +1,11 @@
 package com.ryu.minecraft.mod.neoforge.neovillagers.designer.villagers.trades;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -21,15 +21,14 @@ import net.minecraft.world.item.trading.MerchantOffer;
 public class EmeraldForItemByVillagerTypeTradeOffer implements VillagerTrades.ItemListing {
     
     private final Map<ResourceKey<VillagerType>, Item> trades;
+    private final Item fallback;
     private final int cost;
     private final int maxUses;
     private final int villagerXp;
     
     public EmeraldForItemByVillagerTypeTradeOffer(int pCost, int pMaxUses, int pVillagerXp, Map<ResourceKey<VillagerType>, Item> pTrades) {
-        BuiltInRegistries.VILLAGER_TYPE.registryKeySet().stream().filter(key -> !pTrades.containsKey(key)).findAny()
-                .ifPresent(ex -> {
-                    throw new IllegalStateException("Missing trade for villager type: " + ex);
-                });
+        // Villager types added by other mods have no entry, so they get the plains item.
+        this.fallback = Objects.requireNonNull(pTrades.get(VillagerType.PLAINS), "Missing plains trade");
         this.trades = pTrades;
         this.cost = pCost;
         this.maxUses = pMaxUses;
@@ -42,10 +41,10 @@ public class EmeraldForItemByVillagerTypeTradeOffer implements VillagerTrades.It
         if (pTrader instanceof final VillagerDataHolder villagerdataholder) {
             final Optional<ResourceKey<VillagerType>> resourcekey = villagerdataholder.getVillagerData().type()
                     .unwrapKey();
-            if (resourcekey.isPresent()) {
-                final ItemCost itemstack = new ItemCost(this.trades.get(resourcekey.get()), this.cost);
-                return new MerchantOffer(itemstack, new ItemStack(Items.EMERALD), this.maxUses, this.villagerXp, 0.05f);
-            }
+            final Item item = resourcekey.map(key -> this.trades.getOrDefault(key, this.fallback))
+                    .orElse(this.fallback);
+            return new MerchantOffer(new ItemCost(item, this.cost), new ItemStack(Items.EMERALD), this.maxUses,
+                    this.villagerXp, 0.05F);
         }
         return null;
     }
