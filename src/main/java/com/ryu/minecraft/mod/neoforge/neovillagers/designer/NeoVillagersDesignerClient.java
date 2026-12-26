@@ -19,10 +19,6 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @EventBusSubscriber(modid = NeoVillagersDesigner.MODID, value = Dist.CLIENT)
 public class NeoVillagersDesignerClient {
     
-    public NeoVillagersDesignerClient(ModContainer container) {
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-    }
-    
     @SubscribeEvent
     public static void registerBlockColor(RegisterColorHandlersEvent.Block event) {
         event.register((state, blockAndTint, blockPos, color) -> (blockAndTint != null) && (blockPos != null)
@@ -33,6 +29,10 @@ public class NeoVillagersDesignerClient {
     @SubscribeEvent
     public static void registerMenuSreen(RegisterMenuScreensEvent event) {
         event.register(SetupMenus.DESIGNER.get(), DesignerScreen::new);
+    }
+    
+    public NeoVillagersDesignerClient(ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
     
 }

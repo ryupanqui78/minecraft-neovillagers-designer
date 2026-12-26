@@ -58,7 +58,8 @@ public class DesignerScreen extends AbstractContainerScreen<DesignerMenu> {
     }
     
     private boolean isScrollBarActive() {
-        return this.displayRecipes && (this.menu.getNumRecipes() > DesignerScreen.SCROLLER_WIDTH);
+        return this.displayRecipes
+                && (this.menu.getNumRecipes() > (DesignerScreen.RECIPES_COLUMNS * DesignerScreen.RECIPES_ROWS));
     }
     
     @Override
