@@ -1,3 +1,5 @@
+1.8.19-1.21.9
+  - Supporting Minecraft 1.21.9 and 1.21.10.
 1.8.18-1.21.9
   - Restoring the trades and adding the Pale oak in the game.
 1.8.17-1.21.9
