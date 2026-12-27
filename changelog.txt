@@ -1,3 +1,5 @@
+1.8.18-1.21.9
+  - Restoring the trades and adding the Pale oak in the game.
 1.8.17-1.21.9
  - Adding Barrels based in the wood.
  - Adding Chest based in the wood.

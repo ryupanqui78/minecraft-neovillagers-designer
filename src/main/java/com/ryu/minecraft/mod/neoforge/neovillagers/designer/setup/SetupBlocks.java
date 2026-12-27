@@ -30,7 +30,7 @@ public class SetupBlocks {
     private static final String DECORATION_BOX_BLOCK_NAME = "decoration_box";
     
     private static final List<String> WOOD_TYPES = List.of("acacia", "bamboo", "birch", "cherry", "crimson", "dark_oak",
-            "jungle", "mangrove", "oak", "spruce", "warped");
+            "jungle", "mangrove", "oak", "pale_oak", "spruce", "warped");
     
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(NeoVillagersDesigner.MODID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(NeoVillagersDesigner.MODID);
@@ -103,6 +103,7 @@ public class SetupBlocks {
         case "dark_oak" -> MapColor.COLOR_BROWN;
         case "jungle" -> MapColor.DIRT;
         case "mangrove" -> MapColor.COLOR_RED;
+        case "pale_oak" -> MapColor.QUARTZ;
         case "spruce" -> MapColor.PODZOL;
         case "warped" -> MapColor.WARPED_STEM;
         default -> MapColor.WOOD;

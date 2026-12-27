@@ -54,7 +54,7 @@ Requires two stone blocks (cobblestone, blackstone or cobbled deepslate), one fl
     <td>12</td><td>5</td>
   </tr>
   <tr>
-    <td rowspan=3>3</td>
+    <td rowspan=4>3</td>
     <td>Emerald</td><td>2</td>
     <td>Biome dependent<br>Decoration Barrel</td><td>3</td>
     <td>8</td><td>10</td>
@@ -70,7 +70,12 @@ Requires two stone blocks (cobblestone, blackstone or cobbled deepslate), one fl
     <td>8</td><td>10</td>
   </tr>
   <tr>
-    <td rowspan=3>4</td>
+    <td>Emerald</td><td>1</td>
+    <td>Any copper chain</td><td>2</td>
+    <td>8</td><td>10</td>
+  </tr>
+  <tr>
+    <td rowspan=4>4</td>
     <td>Emerald</td><td>3</td>
     <td>Decoration Box</td><td>2</td>
     <td>8</td><td>15</td>
@@ -83,6 +88,11 @@ Requires two stone blocks (cobblestone, blackstone or cobbled deepslate), one fl
   <tr>
     <td>Emerald</td><td>3</td>
     <td>Decoration Rustic Box</td><td>2</td>
+    <td>8</td><td>15</td>
+  </tr>
+  <tr>
+    <td>Emerald</td><td>9</td>
+    <td>Chiseled Bookshelf</td><td>1</td>
     <td>8</td><td>15</td>
   </tr>
   <tr>
@@ -104,13 +114,13 @@ Requires two stone blocks (cobblestone, blackstone or cobbled deepslate), one fl
 </table>
 
 > [!NOTE]
-> The biome dependent items follow the villager type: Plains -> Oak, Taiga -> Spruce, Snow -> Spruce, Desert -> Oak (Dead Bush instead of planks), Jungle -> Jungle, Savanna -> Acacia, Swamp -> Mangrove. Villager types added by other mods use the Plains items.
+> The biome dependent items follow the villager type: Plains -> Oak, Taiga -> Spruce, Snow -> Spruce, Desert -> Oak (Pale Oak planks instead of Oak planks), Jungle -> Jungle, Savanna -> Acacia, Swamp -> Mangrove. Villager types added by other mods use the Plains items.
 
 ## Other blocks added for decoration
 These blocks can be crafted directly using the Designer table.
 
 ### Wood types
-The Decoration Barrel, Chest, Double Chest and Composter exist in 11 wood types: acacia, bamboo, birch, cherry, crimson, dark oak, jungle, mangrove, oak, spruce and warped. The wood type of the result is given by the slab used in the crafting recipe (for example, an oak slab gives the oak version) and by the log used in the Designer table.
+The Decoration Barrel, Chest, Double Chest and Composter exist in 12 wood types: acacia, bamboo, birch, cherry, crimson, dark oak, jungle, mangrove, oak, pale oak, spruce and warped. The wood type of the result is given by the slab used in the crafting recipe (for example, an oak slab gives the oak version) and by the log used in the Designer table.
 
 ### Decoration Barrel
 Decoration barrel is a block similar to the Barrel that can be used as decoration when a barrel is required, it does not serve as fisherman's job site block.
