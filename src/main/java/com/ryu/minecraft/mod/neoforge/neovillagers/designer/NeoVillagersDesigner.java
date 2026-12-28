@@ -1,8 +1,5 @@
 package com.ryu.minecraft.mod.neoforge.neovillagers.designer;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.client.ClientDesignerRecipes;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.client.ClientboundDesignerRecipesPayload;
 import com.ryu.minecraft.mod.neoforge.neovillagers.designer.network.server.ServerDesignerRecipes;
@@ -29,13 +26,10 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 public class NeoVillagersDesigner {
     
     public static final String MODID = "neovillagersdesigner";
-    public static final Logger LOGGER = LogUtils.getLogger();
-    
     public static final ExtendedRecipeBookCategory SEARCH_CATEGORY = new ExtendedRecipeBookCategory() {
     };
     
     public NeoVillagersDesigner(IEventBus modEventBus, ModContainer modContainer) {
-        NeoVillagersDesigner.LOGGER.debug("Loading NeoVillagers Designer mod");
         SetupBlocks.BLOCKS.register(modEventBus);
         SetupBlocks.ITEMS.register(modEventBus);
         
@@ -46,6 +40,7 @@ public class NeoVillagersDesigner {
         NeoForge.EVENT_BUS.register(ServerDesignerRecipes.class);
         NeoForge.EVENT_BUS.addListener(ServerDesignerRecipes::onPlayerLoggedIn);
         
+        SetupRecipeType.RECIPE_BOOK_CATEGORIES.register(modEventBus);
         SetupRecipeType.RECIPE_TYPES.register(modEventBus);
         SetupRecipeSerializer.REGISTER.register(modEventBus);
         
@@ -69,4 +64,5 @@ public class NeoVillagersDesigner {
     public void registerSearchCategories(RegisterRecipeBookSearchCategoriesEvent event) {
         event.register(NeoVillagersDesigner.SEARCH_CATEGORY, SetupRecipeType.DESIGNER_CATEGORY.get());
     }
+    
 }

@@ -22,12 +22,12 @@ public class RandomItemForEmeraldTradeOffer implements VillagerTrades.ItemListin
     private final int maxUses;
     private final int villagerXp;
     
-    public RandomItemForEmeraldTradeOffer(int pCount, int pMaxUses, int pVillagerXp, List<Item> pPossibleItems) {
+    public RandomItemForEmeraldTradeOffer(int pCount, int pCost, int pMaxUses, int pVillagerXp, List<Item> pPossibleItems) {
+        this.count = pCount;
         this.maxUses = pMaxUses;
         this.villagerXp = pVillagerXp;
-        this.itemCost = new ItemCost(Items.EMERALD, 1);
+        this.itemCost = new ItemCost(Items.EMERALD, pCost);
         this.listPossibleItems = pPossibleItems;
-        this.count = pCount;
     }
     
     @Override

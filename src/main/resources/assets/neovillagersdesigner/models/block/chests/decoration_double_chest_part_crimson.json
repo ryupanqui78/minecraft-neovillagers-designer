@@ -1,0 +1,7 @@
+{
+  "parent": "neovillagersdesigner:block/base_double_chest_part",
+  "textures": {
+    "particle": "minecraft:block/crimson_planks",
+    "hidden": "neovillagersdesigner:block/transparent"
+  }
+}
