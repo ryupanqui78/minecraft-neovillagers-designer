@@ -56,7 +56,7 @@ public class NeoVillagersDesigner {
     }
     
     public void registerPayloadHandlersEvent(final RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar(PAYLOAD_VERSION);
+        final PayloadRegistrar registrar = event.registrar(NeoVillagersDesigner.PAYLOAD_VERSION);
         registrar.playToClient(ClientboundDesignerRecipesPayload.TYPE_PAYLOAD,
                 ClientboundDesignerRecipesPayload.STREAM_CODEC, ClientDesignerRecipes::handle);
     }

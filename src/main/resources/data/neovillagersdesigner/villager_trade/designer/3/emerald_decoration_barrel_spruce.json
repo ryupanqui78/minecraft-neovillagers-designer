@@ -1,9 +1,15 @@
 {
   "gives": {
     "id": "neovillagersdesigner:decoration_barrel_spruce",
-    "count": 2
+    "count": 3
   },
   "max_uses": 8.0,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "xp": 10.0,
   "merchant_predicate": {
     "condition": "minecraft:entity_properties",
     "entity": "this",
@@ -15,11 +21,5 @@
         ]
       }
     }
-  },
-  "reputation_discount": 0.05,
-  "wants": {
-    "id": "minecraft:emerald",
-    "count": 1
-  },
-  "xp": 4.0
+  }
 }

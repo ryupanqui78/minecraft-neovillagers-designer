@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/block",
+  "parent": "neovillagersdesigner:block/base_double_chest_part",
   "textures": {
-    "particle": "minecraft:block/jungle_planks"
+    "particle": "minecraft:block/jungle_planks",
+    "hidden": "neovillagersdesigner:block/transparent"
   }
 }

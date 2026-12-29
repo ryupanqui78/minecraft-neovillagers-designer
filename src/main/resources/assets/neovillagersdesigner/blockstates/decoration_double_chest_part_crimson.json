@@ -1,8 +1,8 @@
 {
   "variants": {
-    "facing=north": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson" },
-    "facing=east": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson" },
-    "facing=south": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson" },
+    "facing=north": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson", "y": 90 },
+    "facing=east": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson", "y": 180 },
+    "facing=south": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson", "y": 270 },
     "facing=west": { "model": "neovillagersdesigner:block/chests/decoration_double_chest_part_crimson" }
   }
 }

@@ -1,3 +1,9 @@
+2.10.19-26.1:
+  - Fixing trade prices and quantities, and rebalancing designer villager XP.
+  - Wooden blocks use sounds and map colors matching their wood type.
+  - Designer table and decoration blocks drop by hand, and designer villagers use a new work sound.
+  - Adding rotation and mirroring to the barrel and chest.
+  - Fixing double-chest collision, ingredient shift-click and the advancement background.
 2.10.18-26.1:
   - Adding decoration barrels based on the type of wood.
   - Adding decoration composter based on the type of wood.

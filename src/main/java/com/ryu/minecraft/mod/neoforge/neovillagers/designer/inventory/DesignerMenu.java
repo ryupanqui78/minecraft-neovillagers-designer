@@ -99,10 +99,6 @@ public class DesignerMenu extends AbstractContainerMenu {
     
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
-        if (this.selectedRecipeIndex.get() == buttonId) {
-            return false;
-        }
-        
         if (this.isValidRecipeIndex(buttonId)) {
             this.selectedRecipeIndex.set(buttonId);
             this.setupResultSlot(buttonId);
@@ -186,9 +182,10 @@ public class DesignerMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(stack, DesignerMenu.INV_SLOT_START, DesignerMenu.USE_ROW_SLOT_END, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (DesignerRecipes.inputs(this.level).test(stack)
-                && !this.moveItemStackTo(stack, DesignerMenu.INPUT_SLOT, DesignerMenu.RESULT_SLOT, false)) {
-            return ItemStack.EMPTY;
+        } else if (DesignerRecipes.inputs(this.level).test(stack)) {
+            if (!this.moveItemStackTo(stack, DesignerMenu.INPUT_SLOT, DesignerMenu.RESULT_SLOT, false)) {
+                return ItemStack.EMPTY;
+            }
         } else if (this.quickMoveInventory(slotIndex, stack)) {
             return ItemStack.EMPTY;
         }

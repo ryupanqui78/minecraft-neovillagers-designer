@@ -17,11 +17,22 @@
   },
   "criteria": {
     "has_decoration_water_cauldron": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "items": [
+        "location": [
           {
-            "items": "neovillagersdesigner:decoration_water_cauldron"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "neovillagersdesigner:decoration_water_cauldron"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:water_bucket"
+            }
           }
         ]
       }

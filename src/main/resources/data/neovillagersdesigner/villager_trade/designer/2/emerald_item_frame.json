@@ -3,11 +3,11 @@
     "id": "minecraft:item_frame",
     "count": 1
   },
-  "max_uses": 16.0,
+  "max_uses": 12.0,
   "reputation_discount": 0.05,
   "wants": {
     "id": "minecraft:emerald",
     "count": 5
   },
-  "xp": 4.0
+  "xp": 5.0
 }

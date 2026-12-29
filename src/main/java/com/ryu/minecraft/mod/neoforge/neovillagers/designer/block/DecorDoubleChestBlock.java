@@ -7,14 +7,15 @@ import com.ryu.minecraft.mod.neoforge.neovillagers.designer.helpers.DecoratorHel
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -29,12 +30,12 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
             Shapes.box(0.0625, 0, 0.0625, 1, 0.625, 0.9375), Shapes.box(0.0625, 0.5625, 0.0625, 1, 0.875, 0.9375),
             Shapes.box(1, 0, 0.0625, 1.9375, 0.625, 0.9375), Shapes.box(1, 0.5625, 0.0625, 1.9375, 0.875, 0.9375))
             .reduce(Shapes.empty(), (a, b) -> Shapes.join(a, b, BooleanOp.OR));
-    private static final VoxelShape SHAPE_SOUTH = DecoratorHelper
-            .rotateShape(Direction.NORTH, Direction.SOUTH, DecorDoubleChestBlock.SHAPE_NORTH);
-    private static final VoxelShape SHAPE_EAST = DecoratorHelper
-            .rotateShape(Direction.NORTH, Direction.EAST, DecorDoubleChestBlock.SHAPE_NORTH);
-    private static final VoxelShape SHAPE_WEST = DecoratorHelper
-            .rotateShape(Direction.NORTH, Direction.WEST, DecorDoubleChestBlock.SHAPE_NORTH);
+    private static final VoxelShape SHAPE_SOUTH = DecoratorHelper.rotateShape(Direction.NORTH, Direction.SOUTH,
+            DecorDoubleChestBlock.SHAPE_NORTH);
+    private static final VoxelShape SHAPE_EAST = DecoratorHelper.rotateShape(Direction.NORTH, Direction.EAST,
+            DecorDoubleChestBlock.SHAPE_NORTH);
+    private static final VoxelShape SHAPE_WEST = DecoratorHelper.rotateShape(Direction.NORTH, Direction.WEST,
+            DecorDoubleChestBlock.SHAPE_NORTH);
     
     /**
      * Returns the direction of the second block occupied by this double chest, relative to the block's position. The second half is always to the right of the
@@ -56,11 +57,14 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
         final Direction neighbor = DecorDoubleChestBlock.getNeighborDirection(state);
         final BlockPos neighborPos = pos.relative(neighbor);
         final BlockState neighborState = level.getBlockState(neighborPos);
-        return neighborState.isAir() || neighborState.canBeReplaced();
+        // Once placed, the neighbor holds this chest's own part, which also counts.
+        final boolean isOwnPart = (neighborState.getBlock() instanceof DecorDoubleChestPartBlock)
+                && (neighborState.getValue(DecorDoubleChestPartBlock.FACING) == neighbor.getOpposite());
+        return isOwnPart || neighborState.canBeReplaced();
     }
     
     @Override
-    protected VoxelShape getEntityInsideCollisionShape(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return this.getShape(state);
     }
     
@@ -100,25 +104,54 @@ public class DecorDoubleChestBlock extends DecorChestBlock {
     }
     
     @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        // The part is always clockwise of FACING, so derive FACING from where the part lands. This keeps the chest
+        // in one piece, at the cost of its front facing the opposite way.
+        final Direction partDir = mirror.mirror(DecorDoubleChestBlock.getNeighborDirection(state));
+        return state.setValue(DecorChestBlock.FACING, partDir.getCounterClockWise());
+    }
+    
+    @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         final Direction neighborDir = DecorDoubleChestBlock.getNeighborDirection(state);
         final BlockPos partPos = pos.relative(neighborDir);
         // Place the part block; FACING on the part points BACK to the main block.
-        level.setBlock(partPos, this.partBlock.get().defaultBlockState().setValue(DecorDoubleChestPartBlock.FACING,
-                neighborDir.getOpposite()), Block.UPDATE_ALL);
+        final BlockState part = this.partBlock.get().defaultBlockState().setValue(DecorDoubleChestPartBlock.FACING,
+                neighborDir.getOpposite());
+        if (!oldState.is(this)) {
+            level.setBlock(partPos, part, Block.UPDATE_ALL);
+            return;
+        }
+        
+        // The chest was turned in place, so its part has to move with it.
+        final Direction oldNeighborDir = DecorDoubleChestBlock.getNeighborDirection(oldState);
+        if (oldNeighborDir == neighborDir) {
+            return;
+        }
+        final BlockState target = level.getBlockState(partPos);
+        if ((target != part) && !target.canBeReplaced()) {
+            // No room for the part on that side: undo the turn.
+            level.setBlock(pos, oldState, Block.UPDATE_ALL);
+            return;
+        }
+        level.setBlock(partPos, part, Block.UPDATE_ALL);
+        final BlockPos oldPartPos = pos.relative(oldNeighborDir);
+        final BlockState oldPart = level.getBlockState(oldPartPos);
+        if ((oldPart.getBlock() instanceof DecorDoubleChestPartBlock)
+                && (oldPart.getValue(DecorDoubleChestPartBlock.FACING) == oldNeighborDir.getOpposite())) {
+            level.setBlock(oldPartPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
     
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        // Remove the part block silently so it doesn't drop anything.
-        final Direction neighborDir = DecorDoubleChestBlock.getNeighborDirection(state);
-        final BlockPos partPos = pos.relative(neighborDir);
-        final BlockState partState = level.getBlockState(partPos);
-        if (partState.getBlock() instanceof DecorDoubleChestPartBlock) {
-            level.setBlock(partPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess tick, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        // Without its part block the chest cannot stay: returning air breaks it and drops the item.
+        if ((direction == DecorDoubleChestBlock.getNeighborDirection(state))
+                && !(neighborState.getBlock() instanceof DecorDoubleChestPartBlock)) {
+            return Blocks.AIR.defaultBlockState();
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        return super.updateShape(state, level, tick, pos, direction, neighborPos, neighborState, random);
     }
     
 }

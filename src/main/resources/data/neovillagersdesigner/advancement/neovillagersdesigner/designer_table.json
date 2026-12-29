@@ -10,7 +10,7 @@
       "translate": "advancement.neovillagersdesigner.designer_table.description"
     },
     "frame": "task",
-    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "background": "minecraft:gui/advancements/backgrounds/stone",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

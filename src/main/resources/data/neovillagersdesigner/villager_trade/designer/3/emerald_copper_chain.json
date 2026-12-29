@@ -1,13 +1,85 @@
 {
   "gives": {
     "id": "minecraft:copper_chain",
-    "count": 1
+    "count": 2
   },
   "max_uses": 8.0,
   "reputation_discount": 0.05,
   "wants": {
     "id": "minecraft:emerald",
-    "count": 2
+    "count": 1
   },
-  "xp": 4.0
+  "xp": 10.0,
+  "given_item_modifiers": [
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:exposed_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:weathered_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:oxidized_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:waxed_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.2
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:waxed_exposed_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:waxed_weathered_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "function": "minecraft:set_item",
+      "item": "minecraft:waxed_oxidized_copper_chain",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.125
+        }
+      ]
+    }
+  ]
 }

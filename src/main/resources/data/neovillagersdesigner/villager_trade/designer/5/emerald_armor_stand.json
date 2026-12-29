@@ -1,13 +1,13 @@
 {
   "gives": {
     "id": "minecraft:armor_stand",
-    "count": 1
+    "count": 2
   },
   "max_uses": 6.0,
   "reputation_discount": 0.05,
   "wants": {
     "id": "minecraft:emerald",
-    "count": 2
+    "count": 1
   },
-  "xp": 4.0
+  "xp": 30.0
 }
