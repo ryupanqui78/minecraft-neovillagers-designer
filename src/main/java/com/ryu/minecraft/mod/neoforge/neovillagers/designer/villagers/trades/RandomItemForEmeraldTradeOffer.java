@@ -34,7 +34,7 @@ public class RandomItemForEmeraldTradeOffer implements VillagerTrades.ItemListin
     public @Nullable MerchantOffer getOffer(ServerLevel level, Entity entity, RandomSource random) {
         final int i = random.nextInt(this.listPossibleItems.size());
         final ItemStack itemStack = new ItemStack(this.listPossibleItems.get(i), this.count);
-        return new MerchantOffer(this.itemCost, itemStack, this.maxUses, this.villagerXp, 0.5f);
+        return new MerchantOffer(this.itemCost, itemStack, this.maxUses, this.villagerXp, 0.05F);
     }
     
 }

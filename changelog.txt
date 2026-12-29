@@ -1,3 +1,5 @@
+1.10.19-1.21.11:
+ - Minecraft 1.21.11 only. It does not work on 26.1 or later and minor fixes.
 1.10.18-1.21.11:
  - Adding Barrels based in the wood.
  - Adding Chest based in the wood.

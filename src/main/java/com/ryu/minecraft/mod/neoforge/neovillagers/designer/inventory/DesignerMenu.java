@@ -173,7 +173,7 @@ public class DesignerMenu extends AbstractContainerMenu {
             }
         } else if (DesignerRecipes.inputs(this.level).test(itemstack1)) {
             if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
-            return ItemStack.EMPTY;
+                return ItemStack.EMPTY;
             }
         } else if (this.quickMoveInventory(pIndex, itemstack1)) {
             return ItemStack.EMPTY;
